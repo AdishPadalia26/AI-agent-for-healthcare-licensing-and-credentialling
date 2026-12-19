@@ -1,0 +1,1118 @@
+{
+  "mode": "live openai/gpt-oss-120b",
+  "section_guard": false,
+  "records": [
+    "synthetic_cv_3.json",
+    "synthetic_cv_1.json"
+  ],
+  "seconds_per_record": [
+    127.5,
+    237.9
+  ],
+  "overall": {
+    "auto_fill_precision_pct": 57.1,
+    "wrong_auto_fills": 24,
+    "coverage_of_answerable_pct": 16.8,
+    "review_precision_pct": 3.2,
+    "answerable": 202,
+    "outcomes": {
+      "correct_auto": 32,
+      "ok_blank": 366,
+      "noise_review": 51,
+      "wrong_auto": 24,
+      "missed": 134,
+      "wrong_review": 10,
+      "correct_review": 2
+    }
+  },
+  "by_page": {
+    "2": {
+      "auto_fill_precision_pct": 86.4,
+      "wrong_auto_fills": 3,
+      "coverage_of_answerable_pct": 87.0,
+      "review_precision_pct": 20.0,
+      "answerable": 23,
+      "outcomes": {
+        "correct_auto": 19,
+        "ok_blank": 7,
+        "wrong_auto": 3,
+        "correct_review": 1,
+        "noise_review": 4
+      }
+    },
+    "3": {
+      "auto_fill_precision_pct": 100.0,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 100.0,
+      "review_precision_pct": 0.0,
+      "answerable": 2,
+      "outcomes": {
+        "ok_blank": 27,
+        "noise_review": 15,
+        "correct_auto": 2
+      }
+    },
+    "4": {
+      "auto_fill_precision_pct": 58.3,
+      "wrong_auto_fills": 5,
+      "coverage_of_answerable_pct": 46.7,
+      "review_precision_pct": 0.0,
+      "answerable": 15,
+      "outcomes": {
+        "correct_auto": 7,
+        "ok_blank": 50,
+        "wrong_auto": 5,
+        "noise_review": 3,
+        "missed": 3
+      }
+    },
+    "5": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 10,
+      "outcomes": {
+        "missed": 10,
+        "ok_blank": 42,
+        "noise_review": 2
+      }
+    },
+    "6": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 16,
+      "outcomes": {
+        "missed": 11,
+        "ok_blank": 44,
+        "wrong_review": 5
+      }
+    },
+    "7": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": null,
+      "review_precision_pct": null,
+      "answerable": 0,
+      "outcomes": {
+        "ok_blank": 18
+      }
+    },
+    "8": {
+      "auto_fill_precision_pct": 50.0,
+      "wrong_auto_fills": 4,
+      "coverage_of_answerable_pct": 23.5,
+      "review_precision_pct": null,
+      "answerable": 17,
+      "outcomes": {
+        "missed": 9,
+        "wrong_auto": 4,
+        "correct_auto": 4,
+        "ok_blank": 7
+      }
+    },
+    "9": {
+      "auto_fill_precision_pct": 0.0,
+      "wrong_auto_fills": 1,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 19,
+      "outcomes": {
+        "missed": 18,
+        "noise_review": 4,
+        "ok_blank": 37,
+        "wrong_auto": 1
+      }
+    },
+    "10": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 24,
+      "outcomes": {
+        "missed": 20,
+        "noise_review": 7,
+        "ok_blank": 27,
+        "wrong_review": 4
+      }
+    },
+    "11": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 18,
+      "outcomes": {
+        "missed": 18,
+        "ok_blank": 22,
+        "noise_review": 4
+      }
+    },
+    "12": {
+      "auto_fill_precision_pct": 0.0,
+      "wrong_auto_fills": 1,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 19,
+      "outcomes": {
+        "missed": 18,
+        "ok_blank": 26,
+        "wrong_auto": 1,
+        "noise_review": 3
+      }
+    },
+    "13": {
+      "auto_fill_precision_pct": 0.0,
+      "wrong_auto_fills": 10,
+      "coverage_of_answerable_pct": 7.1,
+      "review_precision_pct": 9.1,
+      "answerable": 14,
+      "outcomes": {
+        "missed": 2,
+        "wrong_auto": 10,
+        "ok_blank": 9,
+        "correct_review": 1,
+        "noise_review": 9,
+        "wrong_review": 1
+      }
+    },
+    "14": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 10,
+      "outcomes": {
+        "ok_blank": 40,
+        "missed": 10
+      }
+    },
+    "15": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 7,
+      "outcomes": {
+        "missed": 7,
+        "ok_blank": 4
+      }
+    },
+    "16": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 6,
+      "outcomes": {
+        "missed": 6,
+        "ok_blank": 6
+      }
+    },
+    "17": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 2,
+      "outcomes": {
+        "missed": 2
+      }
+    }
+  },
+  "by_layer": {
+    "anchor": {
+      "auto_fill_precision_pct": 16.7,
+      "wrong_auto_fills": 10,
+      "coverage_of_answerable_pct": 16.7,
+      "review_precision_pct": null,
+      "answerable": 12,
+      "outcomes": {
+        "correct_auto": 2,
+        "wrong_auto": 10
+      }
+    },
+    "fuzzy": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 2,
+      "outcomes": {
+        "noise_review": 4,
+        "wrong_review": 2
+      }
+    },
+    "llm": {
+      "auto_fill_precision_pct": 33.3,
+      "wrong_auto_fills": 12,
+      "coverage_of_answerable_pct": 35.0,
+      "review_precision_pct": 50.0,
+      "answerable": 20,
+      "outcomes": {
+        "correct_auto": 6,
+        "wrong_auto": 12,
+        "wrong_review": 1,
+        "correct_review": 1
+      }
+    },
+    "llm_repeated": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 7,
+      "outcomes": {
+        "ok_blank": 4,
+        "missed": 2,
+        "noise_review": 37,
+        "wrong_review": 5
+      }
+    },
+    "none": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 132,
+      "outcomes": {
+        "ok_blank": 362,
+        "missed": 132
+      }
+    },
+    "rule": {
+      "auto_fill_precision_pct": 92.3,
+      "wrong_auto_fills": 2,
+      "coverage_of_answerable_pct": 92.6,
+      "review_precision_pct": 100.0,
+      "answerable": 27,
+      "outcomes": {
+        "correct_auto": 24,
+        "wrong_auto": 2,
+        "correct_review": 1
+      }
+    },
+    "rule_repeated": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 2,
+      "outcomes": {
+        "noise_review": 10,
+        "wrong_review": 2
+      }
+    }
+  },
+  "by_lane": {
+    "openai/gpt-oss-120b": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 7,
+      "outcomes": {
+        "ok_blank": 4,
+        "missed": 2,
+        "wrong_review": 5,
+        "noise_review": 9
+      }
+    },
+    "openai/gpt-oss-20b": {
+      "auto_fill_precision_pct": 0.0,
+      "wrong_auto_fills": 7,
+      "coverage_of_answerable_pct": 11.1,
+      "review_precision_pct": 3.4,
+      "answerable": 9,
+      "outcomes": {
+        "noise_review": 27,
+        "wrong_auto": 7,
+        "correct_review": 1,
+        "wrong_review": 1
+      }
+    },
+    "qwen/qwen3.8-27b": {
+      "auto_fill_precision_pct": 54.5,
+      "wrong_auto_fills": 5,
+      "coverage_of_answerable_pct": 54.5,
+      "review_precision_pct": 0.0,
+      "answerable": 11,
+      "outcomes": {
+        "correct_auto": 6,
+        "wrong_auto": 5,
+        "noise_review": 1
+      }
+    }
+  },
+  "errors": [
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 3,
+      "field": "Email",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 3,
+      "field": "Email_2",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 3,
+      "field": "Email_3",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 3,
+      "field": "Email_4",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 4,
+      "field": "DateExpires",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "licensure[2].expiration_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 4,
+      "field": "Phone",
+      "outcome": "noise_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 5,
+      "field": "Text23",
+      "outcome": "noise_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 8,
+      "field": "Text88",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "board_certifications[0].board",
+      "lane": "qwen/qwen3.8-27b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 8,
+      "field": "Text91",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "board_certifications[0].status",
+      "lane": "qwen/qwen3.8-27b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 8,
+      "field": "Text94",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "board_certifications[1].board",
+      "lane": "qwen/qwen3.8-27b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 8,
+      "field": "Check Box99",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "has_military_service",
+      "lane": "qwen/qwen3.8-27b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 9,
+      "field": "Text109",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "employment_history[0].employer",
+      "lane": "qwen/qwen3.8-27b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 9,
+      "field": "Text119",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "employment_history[0].employer",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 9,
+      "field": "Text124",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 9,
+      "field": "Text129",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "employment_history[1].employer",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 10,
+      "field": "Text139",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "employment_history[2].employer",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 10,
+      "field": "Text146",
+      "outcome": "wrong_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 10,
+      "field": "Text147",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "employment_history[2].employer",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 12,
+      "field": "Text209",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "contact_information.address",
+      "lane": "qwen/qwen3.8-27b"
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "48 Present Carrier for Texas Practice",
+      "outcome": "wrong_auto",
+      "layer": "rule",
+      "chosen_key": "professional_liability_insurance.carrier",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "Effective Date_2",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_start_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "Expiration Date_3",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_end_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "Effective Date_3",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_start_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "Expiration Date_4",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_end_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 2,
+      "field": "2 Other NamesPreviously Used",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "full_name",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 2,
+      "field": "9 Name of SpouseSignificant OtherDomestic Partner",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "marital_status",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 2,
+      "field": "Answering Service Number",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 2,
+      "field": "11 Practitioner Call Coverage",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 2,
+      "field": "12 Date of Relocation to TX If Applicable",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "date_of_birth",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 2,
+      "field": "Date Expected toBeginPractice",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "date_of_birth",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 2,
+      "field": "Admit Privileges YESNO lfNO Alternate Arrangements With Whom",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "has_malpractice_history",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Office Phone",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Email",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Preferred Method of Contact Phone",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Email_2",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Name Affiliated wfaxID",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "14 OfficeCredentialing Contact Name Address",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Phone Number",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Email_3",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "15 Secondary Office Address",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Phone Number_2",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Email_4",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "TX DPS No",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "licensure[3].license_number",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "DateExpires",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "licensure[3].expiration_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "Date of Certification",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "licensure[3].expiration_date",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "FLEX Exam",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "ecfmg_certification_number",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "Date Taken",
+      "outcome": "wrong_auto",
+      "layer": "llm",
+      "chosen_key": "ecfmg_issue_date",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "Phone",
+      "outcome": "noise_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 5,
+      "field": "Text23",
+      "outcome": "noise_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 6,
+      "field": "Text28",
+      "outcome": "wrong_review",
+      "layer": "llm_repeated",
+      "chosen_key": "postgraduate_training[0].type",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 6,
+      "field": "Text29",
+      "outcome": "wrong_review",
+      "layer": "llm_repeated",
+      "chosen_key": "postgraduate_training[0].type",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 6,
+      "field": "Text33",
+      "outcome": "wrong_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 6,
+      "field": "Text48",
+      "outcome": "wrong_review",
+      "layer": "llm",
+      "chosen_key": "postgraduate_training[1].type",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 6,
+      "field": "Text53",
+      "outcome": "wrong_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 9,
+      "field": "Text124",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text146",
+      "outcome": "wrong_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text150",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text151",
+      "outcome": "wrong_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text156",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text157",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text158",
+      "outcome": "wrong_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text163",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text164",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 11,
+      "field": "Text170",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 11,
+      "field": "Text171",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 11,
+      "field": "Text177",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 11,
+      "field": "Text178",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-120b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 12,
+      "field": "Text208",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 12,
+      "field": "Text209",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 12,
+      "field": "Text210",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "48 Present Carrier for Texas Practice",
+      "outcome": "wrong_auto",
+      "layer": "rule",
+      "chosen_key": "professional_liability_insurance.carrier",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Mailing Address_2",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Phone Number_3",
+      "outcome": "wrong_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "undefined",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "professional_liability_insurance.policy_number",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "49 PreviousCarrier",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "professional_liability_insurance.policy_number",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Mailing Address_3",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Phone Number_4",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Effective Date_2",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_start_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Expiration Date_3",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_end_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "undefined_2",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "professional_liability_insurance.coverage_amount",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "50 PreviousCarrier",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "professional_liability_insurance.coverage_amount",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Mailing Address_4",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.address",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Phone Number_5",
+      "outcome": "noise_review",
+      "layer": "llm_repeated",
+      "chosen_key": "contact_information.phone",
+      "lane": "openai/gpt-oss-20b"
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Effective Date_3",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_start_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Expiration Date_4",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_end_date",
+      "lane": null
+    }
+  ],
+  "note": "Answer key is a draft by the rules' author; scores are provisional until a person reviews it."
+}

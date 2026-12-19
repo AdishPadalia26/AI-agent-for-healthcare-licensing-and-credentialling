@@ -31,10 +31,11 @@ class StubLLM(LocalProvider):
     name = "stub"
 
     def __init__(self, answers=None, error=False):
-        self.answers, self.error, self.batches = answers or {}, error, []
+        self.answers, self.error, self.batches, self.excerpts = answers or {}, error, [], []
 
-    def map_fields(self, fields, candidates):
+    def map_fields(self, fields, candidates, excerpts=None):
         self.batches.append(fields)
+        self.excerpts.append(excerpts or [])
         if self.error:
             raise LLMError("503")
         return [{"id": f["id"], **self.answers[f["field_name"]]} for f in fields if f["field_name"] in self.answers]
@@ -63,22 +64,31 @@ def test_anchor_uses_neighbouring_record_entry(fields, record, settings):
     result = by_name(Mapper(StubLLM(), settings).map(fields, record))
     assert result["Date Expires_2"]["chosen_key"] == "licensure[2].expiration_date"
     assert result["Date Expires_2"]["value"] == "04/30/2026"
-    assert result["Expiration Date_2"]["chosen_key"] == "professional_liability_insurance.effective_end_date"
+    # Page 13 widget names are shifted: "Expiration Date_2" is really the aggregate amount box.
+    assert result["Expiration Date_2"]["chosen_key"] is None
 
 
 def test_llm_cannot_write_invented_values_or_keys(fields, record, settings):
     llm = StubLLM({"Text1": {"chosen_key": "made.up.key", "value": "HALLUCINATED", "confidence": 0.99},
-                   "Text2": {"chosen_key": "gender", "value": "HALLUCINATED", "confidence": 0.99}})
+                   "Text2": {"chosen_key": "education[0].location", "value": "HALLUCINATED", "confidence": 0.99}})
     result = by_name(Mapper(llm, settings).map(fields, record))
     assert result["Text1"]["value"] is None
-    assert result["Text2"]["value"] == "Male"
+    assert result["Text2"]["value"] == "Berkeley, CA"
+
+
+def test_one_value_offered_for_several_boxes_is_not_shown(fields, record, settings):
+    # Measured on the full form: such answers were right 4 times in 58, so they stay blank.
+    answer = {"chosen_key": "education[0].institution", "confidence": 0.95}
+    result = by_name(Mapper(StubLLM({"Text1": answer, "Text2": answer}), settings).map(fields, record))
+    assert result["Text1"]["band"] == "blank" and result["Text2"]["band"] == "blank"
+    assert result["Text1"]["layer"] == "repeat_guard"
 
 
 def test_llm_never_receives_bookkeeping_keys(fields, record, settings):
     captured = {}
 
     class Capture(StubLLM):
-        def map_fields(self, batch, candidates):
+        def map_fields(self, batch, candidates, excerpts=None):
             captured.update(candidates)
             return []
 
@@ -181,7 +191,8 @@ class TestRetrieval:
         store.index_chunks("job", ["Education Stanford University School of Medicine"])
         llm = StubLLM()
         Mapper(llm, settings, store).map(fields, record, "job")
-        assert llm.batches[0][0]["retrieved_document_text"]
+        assert llm.excerpts[0] == ["Education Stanford University School of Medicine"]
+        assert llm.batches[0][0]["excerpt_refs"] == [0]
 
     def test_store_failure_is_degraded_not_fatal(self):
         class Broken(NullStore):
@@ -230,3 +241,71 @@ def test_llm_extraction_failure_keeps_ocr_evidence():
     record = build_provider_record(OcrResult(lines=["Email: a@example.com"]), Down())
     assert record["contact_information"]["email"] == "a@example.com"
     assert record["_warnings"]
+
+
+def test_batches_get_only_relevant_keys(record):
+    from credentialing.mapping import relevant_candidates
+    from credentialing.schema import mapping_candidates
+
+    candidates = mapping_candidates(record)
+    chosen = relevant_candidates([{"section": "HOSPITAL AFFILIATIONS", "label": "Facility", "field_name": "Text1"}], candidates)
+    assert any(k.startswith("hospital_privileges") for k in chosen)
+    assert not any(k.startswith("peer_references") for k in chosen)
+    assert "npi" in chosen and len(chosen) < len(candidates)
+
+
+def test_form_memory_skips_llm_on_repeat_runs(fields, record, settings, tmp_path):
+    from credentialing.mapping import FormMemory
+
+    memory = FormMemory(tmp_path)
+    first = StubLLM({"Text2": {"chosen_key": "languages_spoken", "confidence": 0.9}, "Text1": {"chosen_key": "education[0].institution", "confidence": 0.9}})
+    Mapper(first, settings, memory=memory).map(fields, record)
+    second = StubLLM()
+    result = by_name(Mapper(second, settings, memory=memory).map(fields, record))
+    assert result["Text2"]["layer"] == "remembered" and result["Text2"]["chosen_key"] == "languages_spoken"
+    assert result["Text1"]["band"] != "auto_fill"  # a remembered list entry still needs a person
+    assert not any(f["field_name"] in ("Text1", "Text2") for batch in second.batches for f in batch)
+    saved = (tmp_path / f"{FormMemory.fingerprint(fields)}.json").read_text()
+    assert "Mandarin" not in saved and "Stanford" not in saved
+
+
+def test_section_guard_blocks_provider_details_in_entry_sections(fields, record, settings):
+    from credentialing.mapping import breaks_section
+
+    hospital_field = {"section": "HOSPITAL AND OTHER HEALTHCARE ENTITY MEMBERSHIPS", "label": "Email"}
+    personal_field = {"section": "PERSONAL DATA", "label": "E-Mail Address"}
+    assert breaks_section(hospital_field, "contact_information.email")
+    assert not breaks_section(personal_field, "contact_information.email")
+    assert not breaks_section(hospital_field, "hospital_privileges[0].hospital")
+
+
+def test_section_guard_rejects_llm_answer(fields, record, settings):
+    target = next(f for f in fields if f.get("section") and "AFFILIAT" in f["section"].upper())
+    llm = StubLLM({target["field_name"]: {"chosen_key": "contact_information.email", "confidence": 0.95}})
+    guarded = by_name(Mapper(llm, settings).map(fields, record))[target["field_name"]]
+    assert guarded["layer"] == "section_guard" and guarded["value"] is None
+    open_door = by_name(Mapper(llm, settings, section_guard=False).map(fields, record))[target["field_name"]]
+    assert open_door["chosen_key"] == "contact_information.email"
+
+
+def test_profile_corrects_misnamed_insurance_boxes(fields, record, settings):
+    result = by_name(Mapper(StubLLM(), settings).map(fields, record))
+    assert result["Attach additional sheets if necessary"]["chosen_key"] == "professional_liability_insurance.carrier"
+    assert result["Phone Number_3"]["chosen_key"] == "professional_liability_insurance.policy_number"
+    assert result["48 Present Carrier for Texas Practice"]["chosen_key"] != "professional_liability_insurance.carrier"
+    assert result["Effective Date"]["chosen_key"] is None
+
+
+def test_anchor_never_reuses_an_entry_value(fields, record, settings):
+    result = by_name(Mapper(StubLLM(), settings).map(fields, record))
+    assert result["Date Expires_2"]["chosen_key"] == "licensure[2].expiration_date"
+    assert result["DateExpires"]["chosen_key"] != "licensure[2].expiration_date"  # TX DPS expiry is not the DEA's
+
+
+def test_ai_answers_are_suggestions_by_default(fields, record, settings):
+    from dataclasses import replace
+
+    llm = StubLLM({"Text1": {"chosen_key": "education[1].institution", "confidence": 0.95}})
+    assert by_name(Mapper(llm, settings).map(fields, record))["Text1"]["band"] == "needs_review"
+    allowed = by_name(Mapper(llm, replace(settings, llm_auto_fill=True)).map(fields, record))["Text1"]
+    assert allowed["band"] == "auto_fill"

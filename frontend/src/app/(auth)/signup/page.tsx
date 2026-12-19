@@ -1,13 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import AuthCard, { Button, Divider, Input, Label, OAuthRow } from "@/components/auth/AuthCard";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import AuthCard, { Button, Input, Label, OAuthRow } from "@/components/auth/AuthCard";
+import { LINK_CLASS } from "@/components/ui";
+
+const FIELDS = [
+  { id: "name", label: "Full name", type: "text", autoComplete: "name" },
+  { id: "email", label: "Email", type: "email", autoComplete: "email" },
+  { id: "password", label: "Password", type: "password", autoComplete: "new-password" },
+  { id: "confirm", label: "Confirm password", type: "password", autoComplete: "new-password" },
+] as const;
 
 export default function SignupPage() {
-  const router = useRouter()
+  const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -36,8 +44,8 @@ export default function SignupPage() {
       const result = await signIn("credentials", { email: form.email, password: form.password, redirect: false });
       if (!result?.ok) throw new Error("Account created, but sign in failed");
       router.push("/home");
-    } catch (err: any) {
-      setError(err.message || "Sign up failed");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign up failed");
     } finally {
       setLoading(false);
     }
@@ -50,73 +58,34 @@ export default function SignupPage() {
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/login" className="text-indigo-600 hover:underline">
+          <Link href="/login" className={LINK_CLASS}>
             Sign in
           </Link>
         </>
       }
     >
-      <form onSubmit={onSubmit} className="space-y-4">
-        <div>
-          <Label htmlFor="name">Full name</Label>
-          <Input
-            id="name"
-            type="text"
-            autoComplete="name"
-            required
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            placeholder="Jane Doe"
-          />
-        </div>
-
-        <div>
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-            placeholder="jane@example.com"
-          />
-        </div>
-
-        <div>
-          <Label htmlFor="password">Password</Label>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            required
-            value={form.password}
-            onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-            placeholder="••••••••"
-          />
-        </div>
-
-        <div>
-          <Label htmlFor="confirm">Confirm password</Label>
-          <Input
-            id="confirm"
-            type="password"
-            autoComplete="new-password"
-            required
-            value={form.confirm}
-            onChange={(e) => setForm((f) => ({ ...f, confirm: e.target.value }))}
-            placeholder="••••••••"
-          />
-        </div>
-
-        {error ? <p className="text-sm text-red-600">{error}</p> : null}
-
+      <form onSubmit={onSubmit} className="space-y-5">
+        {FIELDS.map((field) => (
+          <div key={field.id}>
+            <Label htmlFor={field.id}>{field.label}</Label>
+            <Input
+              id={field.id}
+              type={field.type}
+              autoComplete={field.autoComplete}
+              required
+              value={form[field.id]}
+              onChange={(e) => setForm((f) => ({ ...f, [field.id]: e.target.value }))}
+            />
+          </div>
+        ))}
+        {error && (
+          <p role="alert" className="text-danger">
+            {error}
+          </p>
+        )}
         <Button type="submit" disabled={loading}>
           {loading ? "Creating..." : "Create account"}
         </Button>
-
-        <Divider />
-
         <OAuthRow />
       </form>
     </AuthCard>

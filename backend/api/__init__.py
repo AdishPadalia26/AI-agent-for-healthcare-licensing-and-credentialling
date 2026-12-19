@@ -1,6 +1,7 @@
 """Flask application factory."""
 from __future__ import annotations
 
+import logging
 import secrets
 from typing import Any
 
@@ -21,6 +22,7 @@ from .storage import build_storage
 
 def create_app(settings: Settings | None = None, **service_overrides: Any) -> Flask:
     settings = settings or get_settings()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s [%(threadName)s] %(message)s", datefmt="%H:%M:%S")
     if settings.database_url.startswith("sqlite:///") and settings.database_url != "sqlite:///:memory:":
         settings.data_dir.mkdir(parents=True, exist_ok=True)
 

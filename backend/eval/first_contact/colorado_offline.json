@@ -1,0 +1,435 @@
+{
+  "form": "colorado",
+  "form_role": "held back",
+  "mode": "offline (rules only)",
+  "section_guard": true,
+  "records": [
+    "synthetic_cv_3.json",
+    "synthetic_cv_1.json",
+    "synthetic_cv_2.json",
+    "synthetic_cv_4.json"
+  ],
+  "seconds_per_record": [
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "overall": {
+    "auto_fill_precision_pct": 85.2,
+    "wrong_auto_fills": 23,
+    "coverage_of_answerable_pct": 67.2,
+    "review_precision_pct": 11.1,
+    "answerable": 198,
+    "outcomes": {
+      "correct_auto": 132,
+      "missed": 42,
+      "ok_blank": 311,
+      "noise_review": 8,
+      "wrong_auto": 23,
+      "correct_review": 1
+    }
+  },
+  "by_page": {
+    "4": {
+      "auto_fill_precision_pct": 100.0,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 90.9,
+      "review_precision_pct": 11.1,
+      "answerable": 44,
+      "outcomes": {
+        "correct_auto": 39,
+        "missed": 4,
+        "ok_blank": 20,
+        "noise_review": 8,
+        "correct_review": 1
+      }
+    },
+    "5": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": null,
+      "review_precision_pct": null,
+      "answerable": 0,
+      "outcomes": {
+        "ok_blank": 40
+      }
+    },
+    "7": {
+      "auto_fill_precision_pct": 100.0,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 100.0,
+      "review_precision_pct": null,
+      "answerable": 40,
+      "outcomes": {
+        "correct_auto": 40,
+        "ok_blank": 48
+      }
+    },
+    "8": {
+      "auto_fill_precision_pct": 75.0,
+      "wrong_auto_fills": 8,
+      "coverage_of_answerable_pct": 54.5,
+      "review_precision_pct": null,
+      "answerable": 44,
+      "outcomes": {
+        "ok_blank": 84,
+        "correct_auto": 24,
+        "wrong_auto": 8,
+        "missed": 12
+      }
+    },
+    "9": {
+      "auto_fill_precision_pct": 65.9,
+      "wrong_auto_fills": 15,
+      "coverage_of_answerable_pct": 41.4,
+      "review_precision_pct": null,
+      "answerable": 70,
+      "outcomes": {
+        "ok_blank": 119,
+        "correct_auto": 29,
+        "wrong_auto": 15,
+        "missed": 26
+      }
+    }
+  },
+  "by_layer": {
+    "none": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 26,
+      "outcomes": {
+        "missed": 26,
+        "ok_blank": 128
+      }
+    },
+    "rule": {
+      "auto_fill_precision_pct": 100.0,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 100.0,
+      "review_precision_pct": 100.0,
+      "answerable": 16,
+      "outcomes": {
+        "correct_auto": 15,
+        "correct_review": 1
+      }
+    },
+    "rule_repeated": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": null,
+      "review_precision_pct": 0.0,
+      "answerable": 0,
+      "outcomes": {
+        "noise_review": 8
+      }
+    },
+    "structure": {
+      "auto_fill_precision_pct": 83.6,
+      "wrong_auto_fills": 23,
+      "coverage_of_answerable_pct": 83.6,
+      "review_precision_pct": null,
+      "answerable": 140,
+      "outcomes": {
+        "correct_auto": 117,
+        "wrong_auto": 23
+      }
+    },
+    "structure_blank": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 16,
+      "outcomes": {
+        "ok_blank": 183,
+        "missed": 16
+      }
+    }
+  },
+  "by_lane": {},
+  "errors": [
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 4,
+      "field": "Name",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "full_name",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 4,
+      "field": "Name_2",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "full_name",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 8,
+      "field": "Dates Attended From mmyy",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "education[0]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 8,
+      "field": "Dates Attended From mmyy_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "education[1]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[0]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 9,
+      "field": "Residency_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "@checked",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[1]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "Name",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "full_name",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "Name_2",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "full_name",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 8,
+      "field": "Dates Attended From mmyy",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "education[0]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 8,
+      "field": "Dates Attended From mmyy_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "education[1]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[0]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 9,
+      "field": "Residency_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "@checked",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[1]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From_3",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[2]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_2.json",
+      "page": 4,
+      "field": "Name",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "full_name",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_2.json",
+      "page": 4,
+      "field": "Name_2",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "full_name",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_2.json",
+      "page": 8,
+      "field": "Dates Attended From mmyy",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "education[0]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_2.json",
+      "page": 8,
+      "field": "Dates Attended From mmyy_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "education[1]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_2.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[0]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_2.json",
+      "page": 9,
+      "field": "Residency_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "@checked",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_2.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[1]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_2.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From_3",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[2]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_4.json",
+      "page": 4,
+      "field": "Name",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "full_name",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_4.json",
+      "page": 4,
+      "field": "Name_2",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "full_name",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_4.json",
+      "page": 8,
+      "field": "Dates Attended From mmyy",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "education[0]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_4.json",
+      "page": 8,
+      "field": "Dates Attended From mmyy_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "education[1]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_4.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[0]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_4.json",
+      "page": 9,
+      "field": "Residency_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "@checked",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_4.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From_2",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[1]#dates",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_4.json",
+      "page": 9,
+      "field": "Dates Attended mmyy From_3",
+      "outcome": "wrong_auto",
+      "layer": "structure",
+      "chosen_key": "postgraduate_training[2]#dates",
+      "lane": null
+    }
+  ],
+  "note": "Answer key is a draft by the rules' author; scores are provisional until a person reviews it."
+}

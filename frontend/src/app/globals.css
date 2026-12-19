@@ -1,35 +1,251 @@
-/* Load Tailwind v4 */
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(0.96 0.01 250) · accent: oklch(0.52 0.19 262) · display: Plus Jakarta Sans · body: Plus Jakarta Sans
+ * nav: top pill bar · signature: PDF review with field overlays · states: loading, empty, error, full
+ * axes: light/sans/blue · posture: workspace · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: landing has no real product picture, it shows the record as built cards */
 @import "tailwindcss";
 
-/* Your custom tokens */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color-scheme: light;
+  --background: #eef3f9;
+  --surface: #ffffff;
+  --surface-2: #f0f4fa;
+  --foreground: #14213a;
+  --muted: #566379;
+  --border: #e0e7f1;
+  --border-strong: #7f8da3;
+  --primary: #1f5fe0;
+  --primary-hover: #174cb8;
+  --primary-fg: #ffffff;
+  --accent: #0b6f78;
+  --ok: #17693f;
+  --ok-wash: #e2f4e9;
+  --warn: #7a4e00;
+  --warn-wash: #fdf1da;
+  --blank: #566379;
+  --blank-wash: #e9eef5;
+  --danger: #a82a31;
+  --danger-wash: #fce7e6;
+  --shadow-color: 20 35 43;
 }
 
-/* Optional inline theme extension (v4 supports @theme) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0d1524;
+  --surface: #16213a;
+  --surface-2: #1f2c47;
+  --foreground: #e8eef8;
+  --muted: #a3b1c6;
+  --border: #2b3a57;
+  --border-strong: #71829d;
+  --primary: #82adff;
+  --primary-hover: #a6c5ff;
+  --primary-fg: #0a1a3a;
+  --accent: #63d0d8;
+  --ok: #6fd39b;
+  --ok-wash: #143325;
+  --warn: #f1be62;
+  --warn-wash: #3a2c10;
+  --blank: #a6b4c8;
+  --blank-wash: #26334c;
+  --danger: #f59a96;
+  --danger-wash: #431d22;
+  --shadow-color: 0 0 0;
+}
+
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --color-warn: var(--warn);
+  --color-warn-wash: var(--warn-wash);
+  --color-blank: var(--blank);
+  --color-blank-wash: var(--blank-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 2px 10px rgb(var(--shadow-color) / 0.05);
+  --shadow-float: 0 8px 28px rgb(var(--shadow-color) / 0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  background: var(--background);
+  scrollbar-color: var(--border-strong) var(--background);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+button:not(:disabled):active,
+a:active {
+  transform: translateY(1px);
+}
+
+.hero-scrim {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 90%, transparent), color-mix(in srgb, var(--surface) 80%, transparent));
+}
+
+@media (min-width: 64rem) {
+  .hero-scrim {
+    background: linear-gradient(90deg, var(--surface) 34%, color-mix(in srgb, var(--surface) 72%, transparent) 54%, transparent 100%);
   }
 }
 
-html, body {
-  height: 100%;
+:root[data-theme="dark"] .hero-photo {
+  filter: brightness(0.62);
+}
+
+.float-card {
+  animation: float-card 7s ease-in-out infinite;
+}
+
+@keyframes float-card {
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+button,
+summary,
+select,
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(var(--shadow-color) / 0.5);
+}
+
+.skeleton {
+  background: var(--surface-2);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.step-active {
+  animation: step-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes step-pulse {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+}
+
+.field-box {
+  position: absolute;
+  border-radius: 2px;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+
+.field-box[data-band="auto_fill"] {
+  border: 1px solid var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+
+.field-box[data-band="needs_review"] {
+  border: 2px dashed var(--warn);
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+}
+
+.field-box[data-band="reviewed"] {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.field-box[data-band="blank"] {
+  border: 1px dotted var(--blank);
+}
+
+/* Live preview of a confirmed value. The page is always white paper, so colours are fixed. */
+.field-preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 3px;
+  background: #fff;
+  color: #111;
+  font-family: Helvetica, Arial, sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.field-box[data-masked="true"] {
+  background: var(--surface-2);
+}
+
+.field-box[data-active="true"] {
+  box-shadow: 0 0 0 3px var(--primary);
+  z-index: 2;
+}
+
+.field-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

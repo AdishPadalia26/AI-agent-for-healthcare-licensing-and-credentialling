@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "local-app",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["run_local.py"],
+      "port": 3000
+    }
+  ]
+}

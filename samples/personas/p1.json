@@ -1,0 +1,158 @@
+{
+  "full_name": "Caroline M. Brantley, MD",
+  "date_of_birth": "06/14/1981",
+  "place_of_birth": "Tulsa, OK",
+  "citizenship": "United States",
+  "gender": "Female",
+  "race": "White",
+  "ethnicity": "Not Hispanic or Latino",
+  "ssn": "900-41-2207",
+  "marital_status": "Married",
+  "npi": "1054837269",
+  "ecfmg_certification_number": null,
+  "ecfmg_issue_date": null,
+  "contact_information": {
+    "address": "418 Juniper Lane, Austin, TX 78704",
+    "phone": "(512) 555-0148",
+    "email": "caroline.brantley@example.org"
+  },
+  "other_names": [],
+  "address_history": [
+    {
+      "address": "418 Juniper Lane, Austin, TX 78704",
+      "start_date": "11/2016",
+      "end_date": "Present"
+    },
+    {
+      "address": "2207 Cedar Ridge Road, Tulsa, OK 74103",
+      "start_date": "07/2009",
+      "end_date": "10/2016"
+    }
+  ],
+  "education": [
+    {
+      "degree": "BS Chemistry",
+      "institution": "Westbrook College",
+      "location": "Tulsa, OK",
+      "start_date": "08/2003",
+      "end_date": "05/2007",
+      "graduation_year": "2007"
+    },
+    {
+      "degree": "MD",
+      "institution": "Lakeshore University School of Medicine",
+      "location": "Houston, TX",
+      "start_date": "08/2007",
+      "end_date": "05/2011",
+      "graduation_year": "2011"
+    }
+  ],
+  "postgraduate_training": [
+    {
+      "type": "Residency",
+      "specialty": "Internal Medicine",
+      "institution": "Saint Alder Regional Medical Center",
+      "start_date": "07/2011",
+      "end_date": "06/2014"
+    }
+  ],
+  "licensure": [
+    {
+      "type": "State License",
+      "state": "Texas",
+      "license_number": "TX4418907",
+      "status": "Active",
+      "expiration_date": "08/31/2027"
+    },
+    {
+      "type": "DEA",
+      "state": "Texas",
+      "license_number": "BB5247813",
+      "status": "Active",
+      "expiration_date": "03/31/2028"
+    }
+  ],
+  "board_certifications": [
+    {
+      "board": "American Board of Internal Medicine",
+      "specialty": "Internal Medicine",
+      "status": "Certified",
+      "start_date": "06/2015",
+      "end_date": "12/2035"
+    }
+  ],
+  "employment_history": [
+    {
+      "position": "Staff Internist",
+      "employer": "Pine Hollow Medical Group",
+      "location": "Austin, TX",
+      "start_date": "11/2016",
+      "end_date": "Present"
+    },
+    {
+      "position": "Hospitalist",
+      "employer": "Cedar Ridge Hospital",
+      "location": "Tulsa, OK",
+      "start_date": "07/2014",
+      "end_date": "10/2016"
+    }
+  ],
+  "hospital_privileges": [
+    {
+      "hospital": "Saint Alder Regional Medical Center",
+      "status": "Active",
+      "start_date": "11/2016",
+      "end_date": null
+    },
+    {
+      "hospital": "Cedar Ridge Hospital",
+      "status": "Expired",
+      "start_date": "07/2014",
+      "end_date": "10/2016"
+    }
+  ],
+  "languages_spoken": [
+    "English",
+    "Spanish"
+  ],
+  "clinical_interests": [
+    "Chronic disease management",
+    "Preventive adult medicine",
+    "Care coordination",
+    "Diabetes and hypertension"
+  ],
+  "peer_review_notes": [
+    "Thorough documentation and timely discharge summaries",
+    "Consistently strong patient communication"
+  ],
+  "peer_references": [
+    {
+      "name": "Dr. Sarah Lindgren",
+      "position": "Medical Director",
+      "institution": "Pine Hollow Medical Group",
+      "phone": "(512) 555-0190",
+      "email": "slindgren@example.org"
+    },
+    {
+      "name": "Dr. Robert Quan",
+      "position": "Chief of Hospital Medicine",
+      "institution": "Cedar Ridge Hospital",
+      "phone": "(918) 555-0163",
+      "email": "rquan@example.org"
+    }
+  ],
+  "publications": [],
+  "professional_liability_insurance": {
+    "carrier": "Harbor Medical Mutual Insurance Company",
+    "policy_number": "PL4418-07",
+    "coverage_amount": "$1M/$3M",
+    "effective_start_date": "01/01/2026",
+    "effective_end_date": "12/31/2026"
+  },
+  "previous_insurance": [],
+  "professional_concerns": null,
+  "has_malpractice_history": false,
+  "has_license_disciplinary_action": false,
+  "has_criminal_history": false,
+  "has_military_service": false
+}

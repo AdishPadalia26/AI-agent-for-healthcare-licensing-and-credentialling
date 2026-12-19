@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "FormAI Fill (demo)",
+  "version": "0.1.0",
+  "description": "Demo: fill web forms from your latest FormAI provider record.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://localhost:3000/*"],
+  "action": { "default_title": "Fill with FormAI", "default_popup": "popup.html" }
+}

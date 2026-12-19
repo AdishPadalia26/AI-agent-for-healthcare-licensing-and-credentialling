@@ -1,0 +1,103 @@
+{
+  "full_name": "Nadia K. Brennan, MD",
+  "date_of_birth": "04/02/1995",
+  "place_of_birth": "Phoenix, AZ",
+  "citizenship": "United States",
+  "gender": "Female",
+  "race": "Asian",
+  "ethnicity": "Not Hispanic or Latino",
+  "ssn": "900-27-6613",
+  "marital_status": "Single",
+  "npi": "3162048599",
+  "ecfmg_certification_number": null,
+  "ecfmg_issue_date": null,
+  "contact_information": {
+    "address": "902 Harlow Street, Denver, CO 80205",
+    "phone": "(303) 555-0129",
+    "email": "nadia.brennan@example.org"
+  },
+  "other_names": [],
+  "address_history": [
+    {
+      "address": "902 Harlow Street, Denver, CO 80205",
+      "start_date": "07/2023",
+      "end_date": "Present"
+    },
+    {
+      "address": "3320 Quebec Court, Aurora, CO 80045",
+      "start_date": "08/2019",
+      "end_date": "06/2023"
+    },
+    {
+      "address": "1148 Canyon Crest Drive, Phoenix, AZ 85016",
+      "start_date": "08/2011",
+      "end_date": "07/2019"
+    }
+  ],
+  "education": [
+    {
+      "degree": "BS Neuroscience",
+      "institution": "Ashgrove State University",
+      "location": "Boulder, CO",
+      "start_date": "08/2015",
+      "end_date": "05/2019",
+      "graduation_year": "2019"
+    },
+    {
+      "degree": "MD",
+      "institution": "Front Range University School of Medicine",
+      "location": "Aurora, CO",
+      "start_date": "08/2019",
+      "end_date": "05/2023",
+      "graduation_year": "2023"
+    }
+  ],
+  "postgraduate_training": [
+    {
+      "type": "Residency",
+      "specialty": "Internal Medicine",
+      "institution": "Pinecrest Regional Medical Center",
+      "start_date": "07/2023",
+      "end_date": "06/2026"
+    }
+  ],
+  "licensure": [
+    {
+      "type": "State License",
+      "state": "Colorado",
+      "license_number": "CO1094837",
+      "status": "Active",
+      "expiration_date": "06/30/2028"
+    }
+  ],
+  "board_certifications": [],
+  "employment_history": [
+    {
+      "position": "Staff Physician, Hospital Medicine",
+      "employer": "Sunridge Medical Associates",
+      "location": "Denver, CO",
+      "start_date": "07/2026",
+      "end_date": "Present"
+    }
+  ],
+  "hospital_privileges": [],
+  "languages_spoken": [
+    "English",
+    "Tagalog"
+  ],
+  "clinical_interests": [
+    "Hospital medicine",
+    "Care transitions",
+    "Medical education"
+  ],
+  "peer_review_notes": [],
+  "peer_references": [],
+  "publications": [],
+  "professional_liability_insurance": null,
+  "previous_insurance": [],
+  "professional_concerns": null,
+  "has_malpractice_history": false,
+  "has_license_disciplinary_action": false,
+  "has_criminal_history": false,
+  "has_military_service": false
+}

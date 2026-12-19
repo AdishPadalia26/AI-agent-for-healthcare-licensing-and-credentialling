@@ -1,0 +1,564 @@
+{
+  "mode": "offline (rules only)",
+  "section_guard": false,
+  "records": [
+    "synthetic_cv_3.json",
+    "synthetic_cv_1.json"
+  ],
+  "seconds_per_record": [
+    0.1,
+    0.1
+  ],
+  "overall": {
+    "auto_fill_precision_pct": 68.4,
+    "wrong_auto_fills": 12,
+    "coverage_of_answerable_pct": 14.1,
+    "review_precision_pct": 4.8,
+    "answerable": 192,
+    "outcomes": {
+      "correct_auto": 26,
+      "ok_blank": 413,
+      "noise_review": 14,
+      "wrong_auto": 12,
+      "missed": 147,
+      "wrong_review": 6,
+      "correct_review": 1
+    }
+  },
+  "by_page": {
+    "2": {
+      "auto_fill_precision_pct": 100.0,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 100.0,
+      "review_precision_pct": 100.0,
+      "answerable": 20,
+      "outcomes": {
+        "correct_auto": 19,
+        "ok_blank": 14,
+        "correct_review": 1
+      }
+    },
+    "3": {
+      "auto_fill_precision_pct": 100.0,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 100.0,
+      "review_precision_pct": 0.0,
+      "answerable": 2,
+      "outcomes": {
+        "ok_blank": 34,
+        "noise_review": 8,
+        "correct_auto": 2
+      }
+    },
+    "4": {
+      "auto_fill_precision_pct": 71.4,
+      "wrong_auto_fills": 2,
+      "coverage_of_answerable_pct": 38.5,
+      "review_precision_pct": 0.0,
+      "answerable": 13,
+      "outcomes": {
+        "correct_auto": 5,
+        "ok_blank": 53,
+        "wrong_auto": 2,
+        "missed": 6,
+        "noise_review": 2
+      }
+    },
+    "5": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 10,
+      "outcomes": {
+        "missed": 10,
+        "ok_blank": 42,
+        "noise_review": 2
+      }
+    },
+    "6": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 16,
+      "outcomes": {
+        "missed": 12,
+        "ok_blank": 44,
+        "wrong_review": 4
+      }
+    },
+    "7": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": null,
+      "review_precision_pct": null,
+      "answerable": 0,
+      "outcomes": {
+        "ok_blank": 18
+      }
+    },
+    "8": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 14,
+      "outcomes": {
+        "missed": 14,
+        "ok_blank": 10
+      }
+    },
+    "9": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 18,
+      "outcomes": {
+        "missed": 18,
+        "ok_blank": 40,
+        "noise_review": 2
+      }
+    },
+    "10": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 24,
+      "outcomes": {
+        "missed": 22,
+        "ok_blank": 34,
+        "wrong_review": 2
+      }
+    },
+    "11": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 18,
+      "outcomes": {
+        "missed": 18,
+        "ok_blank": 26
+      }
+    },
+    "12": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 18,
+      "outcomes": {
+        "missed": 18,
+        "ok_blank": 30
+      }
+    },
+    "13": {
+      "auto_fill_precision_pct": 0.0,
+      "wrong_auto_fills": 10,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 14,
+      "outcomes": {
+        "missed": 4,
+        "wrong_auto": 10,
+        "ok_blank": 18
+      }
+    },
+    "14": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 10,
+      "outcomes": {
+        "ok_blank": 40,
+        "missed": 10
+      }
+    },
+    "15": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 7,
+      "outcomes": {
+        "missed": 7,
+        "ok_blank": 4
+      }
+    },
+    "16": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 6,
+      "outcomes": {
+        "missed": 6,
+        "ok_blank": 6
+      }
+    },
+    "17": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 2,
+      "outcomes": {
+        "missed": 2
+      }
+    }
+  },
+  "by_layer": {
+    "anchor": {
+      "auto_fill_precision_pct": 16.7,
+      "wrong_auto_fills": 10,
+      "coverage_of_answerable_pct": 16.7,
+      "review_precision_pct": null,
+      "answerable": 12,
+      "outcomes": {
+        "correct_auto": 2,
+        "wrong_auto": 10
+      }
+    },
+    "fuzzy": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 4,
+      "outcomes": {
+        "noise_review": 4,
+        "wrong_review": 4
+      }
+    },
+    "none": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": null,
+      "answerable": 147,
+      "outcomes": {
+        "ok_blank": 413,
+        "missed": 147
+      }
+    },
+    "rule": {
+      "auto_fill_precision_pct": 92.3,
+      "wrong_auto_fills": 2,
+      "coverage_of_answerable_pct": 92.6,
+      "review_precision_pct": 100.0,
+      "answerable": 27,
+      "outcomes": {
+        "correct_auto": 24,
+        "wrong_auto": 2,
+        "correct_review": 1
+      }
+    },
+    "rule_repeated": {
+      "auto_fill_precision_pct": null,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 0.0,
+      "review_precision_pct": 0.0,
+      "answerable": 2,
+      "outcomes": {
+        "noise_review": 10,
+        "wrong_review": 2
+      }
+    }
+  },
+  "by_lane": {},
+  "errors": [
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 3,
+      "field": "Email",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 3,
+      "field": "Email_2",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 3,
+      "field": "Email_3",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 3,
+      "field": "Email_4",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 4,
+      "field": "DateExpires",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "licensure[2].expiration_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 4,
+      "field": "Phone",
+      "outcome": "noise_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 5,
+      "field": "Text23",
+      "outcome": "noise_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 6,
+      "field": "Text33",
+      "outcome": "wrong_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 6,
+      "field": "Text53",
+      "outcome": "wrong_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 9,
+      "field": "Text124",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 10,
+      "field": "Text146",
+      "outcome": "wrong_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "48 Present Carrier for Texas Practice",
+      "outcome": "wrong_auto",
+      "layer": "rule",
+      "chosen_key": "professional_liability_insurance.carrier",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "Effective Date_2",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_start_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "Expiration Date_3",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_end_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "Effective Date_3",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_start_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_3.json",
+      "page": 13,
+      "field": "Expiration Date_4",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_end_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Email",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Email_2",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Email_3",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 3,
+      "field": "Email_4",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "DateExpires",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "licensure[3].expiration_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 4,
+      "field": "Phone",
+      "outcome": "noise_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 5,
+      "field": "Text23",
+      "outcome": "noise_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 6,
+      "field": "Text33",
+      "outcome": "wrong_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 6,
+      "field": "Text53",
+      "outcome": "wrong_review",
+      "layer": "fuzzy",
+      "chosen_key": "contact_information.phone",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 9,
+      "field": "Text124",
+      "outcome": "noise_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 10,
+      "field": "Text146",
+      "outcome": "wrong_review",
+      "layer": "rule_repeated",
+      "chosen_key": "contact_information.email",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "48 Present Carrier for Texas Practice",
+      "outcome": "wrong_auto",
+      "layer": "rule",
+      "chosen_key": "professional_liability_insurance.carrier",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Effective Date_2",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_start_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Expiration Date_3",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_end_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Effective Date_3",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_start_date",
+      "lane": null
+    },
+    {
+      "record": "synthetic_cv_1.json",
+      "page": 13,
+      "field": "Expiration Date_4",
+      "outcome": "wrong_auto",
+      "layer": "anchor",
+      "chosen_key": "professional_liability_insurance.effective_end_date",
+      "lane": null
+    }
+  ],
+  "note": "Answer key is a draft by the rules' author; scores are provisional until a person reviews it."
+}

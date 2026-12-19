@@ -6,7 +6,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, field_validator
 
 # Pipeline bookkeeping, excluded from anything that can be mapped into a form.
-INTERNAL_KEYS = ("_provenance", "_warnings", "kv_raw", "full_text", "tables", "session_tag")
+INTERNAL_KEYS = ("_provenance", "_warnings", "_from_image", "kv_raw", "full_text", "tables", "session_tag")
 SCALARS = (
     "full_name", "date_of_birth", "place_of_birth", "citizenship", "gender", "race", "ethnicity",
     "ssn", "marital_status", "npi", "ecfmg_certification_number", "ecfmg_issue_date",
@@ -14,7 +14,7 @@ SCALARS = (
 LISTS = (
     "address_history", "education", "postgraduate_training", "licensure", "board_certifications",
     "employment_history", "hospital_privileges", "languages_spoken", "clinical_interests",
-    "peer_review_notes", "peer_references",
+    "peer_review_notes", "peer_references", "other_names", "previous_insurance",
 )
 
 
@@ -67,6 +67,8 @@ class ProviderRecord(BaseModel):
     clinical_interests: list[Any] = []
     peer_review_notes: list[Any] = []
     peer_references: list[Any] = []
+    other_names: list[Any] = []
+    previous_insurance: list[Any] = []
     professional_liability_insurance: Any = None
     professional_concerns: Any = None
 

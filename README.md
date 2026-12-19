@@ -12,8 +12,12 @@ I designed the data ingestion pipeline, modular Flask backend, Next.js upload an
 
 - [Introduction](#introduction)
 - [Results and Impact](#results-and-impact)
+- [Application Screenshots](#application-screenshots)
 - [Software Architecture and System Design](#software-architecture-and-system-design)
 - [Features and Tech Stack](#features-and-tech-stack)
+- [Scanned and Handwritten Documents](#scanned-and-handwritten-documents)
+- [Browser Extension](#browser-extension)
+- [Forms and Documents Tested](#forms-and-documents-tested)
 - [Getting Started](#getting-started)
 - [Usage Examples](#usage-examples)
 - [Development and Testing](#development-and-testing)
@@ -37,6 +41,24 @@ I built a reusable workflow that separates document extraction, provider-data va
 | Dashboard performance | **40% lower page load time** | Next.js server-side rendering and lazy-loaded PDF rendering, compared with my initial client-rendered React prototype |
 
 These are the project results documented in my resumes. The local checks below verify component behavior; they do not reproduce the original performance evaluation.
+
+## Application Screenshots
+
+**Home page**
+
+![FormAI home page](docs/images/app-home.png)
+
+**Upload:** choose a provider CV and a fillable credentialing PDF.
+
+![Upload page with a provider document and a fillable form selected](docs/images/app-upload.png)
+
+**Review:** the filled form beside the review panel. Green boxes were filled automatically, amber boxes wait for confirmation.
+
+![Review workspace showing the filled form and the review panel](docs/images/app-review.png)
+
+**History:** every application and its status.
+
+![History page listing processed applications](docs/images/app-history.png)
 
 ## Software Architecture and System Design
 
@@ -65,8 +87,72 @@ This checkout exposes the four PDF-processing stages as standalone Python script
 | PDF processing | PyMuPDF | Field discovery, widget matching, and form population |
 | Backend and cloud | Flask, AWS EC2/S3 | Modular processing and encrypted provider-upload workflow |
 | Upload and preview dashboard | Next.js, React.js, TypeScript, react-pdf | Document upload interface and lazy-loaded PDF rendering |
+| Scanned and handwritten documents | PDF text layer, vision model (Nemotron VL) | Reading typed, scanned, photographed, and handwritten CVs |
+| Browser extension | Chrome Manifest V3, JavaScript | Filling web-based credentialing forms from the same provider record |
 
 I kept extraction, mapping, and filling separate so each stage produces an inspectable artifact. This makes it easier to diagnose whether an incorrect value originated in the source document, provider record, or target-field mapping.
+
+## Scanned and Handwritten Documents
+
+The pipeline reads both typed and image-based provider documents:
+
+- **Typed PDFs:** text is read directly from the PDF's text layer, which is instant and exact.
+- **Scanned, photographed, and handwritten documents:** pages without a text layer are rendered as images and transcribed page by page by a vision model (`nvidia/nemotron-3.5-super-vl-120b-a12b` through an OpenAI-compatible endpoint, set with `OPENROUTER_VISION_MODELS`). AWS Textract remains available with `OCR_PROVIDER=textract`.
+- **Safety:** any value containing digits that was read from an image (license numbers, dates, SSN) is sent to human review instead of being filled automatically, because image transcription can misread digits.
+
+The target form must still be a fillable PDF. Scanned paper forms without fillable fields are not supported yet.
+
+## Browser Extension
+
+Many credentialing steps happen on web portals rather than in PDFs. The Chrome extension in `extension/` fills those web forms from the same provider record the app extracted from the CV.
+
+**How it works**
+
+1. The user signs in to the app and processes at least one CV.
+2. On a web form, the user clicks **Fill with FormAI** in the extension popup.
+3. The extension collects the page's inputs and their labels and sends them to the backend endpoint `POST /api/extension/map`.
+4. The backend maps them with the same mapping layers used for PDFs and returns values with confidence bands.
+5. The extension types the values in and outlines each box: green for confident values, amber for values to check.
+
+Password, hidden, file, and payment-card fields are never read or filled. The user reviews the page and submits it themselves. For PDF links, the popup offers **Open in FormAI**, which sends the user to the upload page.
+
+**Load the extension**
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select the `extension/` folder.
+3. Sign in to the app at `http://localhost:3000` in the same browser.
+4. Serve the sample form and open it at `http://localhost:8080/demo-form.html`:
+
+```bash
+python -m http.server 8080 --directory extension
+```
+
+The extension is a local demo: it works against the app on `localhost` and is not published to the Chrome Web Store.
+
+## Forms and Documents Tested
+
+**Credentialing forms (fillable PDFs)**
+
+| Form | Fillable fields |
+| --- | --- |
+| Texas Standardized Credentialing Application (LHL234) | 1,215 |
+| Colorado Health Care Professional Credentials Application | 746 |
+| Washington Practitioner Application | 779 |
+| Weehope TX credentialing application | 418 |
+
+**Provider CVs:** seven synthetic personas, each with a file of true facts used for scoring:
+
+| Persona | CV style |
+| --- | --- |
+| Internist | Typed, one column |
+| Neurologist (foreign medical graduate) | Two-column academic CV, four pages |
+| New graduate | One-page resume with missing sections |
+| Nurse practitioner | Scanned image, no text layer |
+| Surgeon | Handwriting-style, rotated, with noise |
+| Dentist | Unusual layout with a license table |
+| Psychiatrist | Photographed page, tilted |
+
+The handwriting-style CV uses a handwriting font rather than pen on paper. Scores per form and per CV are in `backend/eval/RESULTS_MATRIX.md`.
 
 ## Getting Started
 

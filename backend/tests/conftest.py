@@ -34,4 +34,8 @@ def record() -> dict:
 
 @pytest.fixture()
 def settings():
-    return replace(get_settings(), llm_provider="local", ocr_provider="local", elasticsearch_url=None)
+    # Tests never read real keys or pacing from a developer's local env file.
+    return replace(
+        get_settings(), llm_provider="local", ocr_provider="local", elasticsearch_url=None,
+        gemini_api_key=None, groq_api_key=None, openrouter_api_key=None, gemini_min_interval_seconds=0, groq_min_interval_seconds=0,
+    )

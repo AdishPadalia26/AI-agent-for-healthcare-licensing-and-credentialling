@@ -1,0 +1,181 @@
+{
+  "full_name": "Julia Marisol Reyes-Whitmore, DNP, APRN",
+  "date_of_birth": "11/19/1984",
+  "place_of_birth": "Albuquerque, NM",
+  "citizenship": "United States",
+  "gender": "Female",
+  "race": "White",
+  "ethnicity": "Hispanic or Latina",
+  "ssn": "900-63-1184",
+  "marital_status": "Married",
+  "npi": "4197360520",
+  "ecfmg_certification_number": null,
+  "ecfmg_issue_date": null,
+  "contact_information": {
+    "address": "77 Sycamore Court, Boise, ID 83702",
+    "phone": "(208) 555-0166",
+    "email": "julia.reyes@example.org"
+  },
+  "other_names": [
+    "Julia Marisol Lang"
+  ],
+  "address_history": [
+    {
+      "address": "77 Sycamore Court, Boise, ID 83702",
+      "start_date": "01/2021",
+      "end_date": "Present"
+    },
+    {
+      "address": "1510 Mesa Vista Drive, Albuquerque, NM 87108",
+      "start_date": "06/2009",
+      "end_date": "12/2019"
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSN",
+      "institution": "Crestline State University",
+      "location": "Albuquerque, NM",
+      "start_date": "08/2002",
+      "end_date": "05/2006",
+      "graduation_year": "2006"
+    },
+    {
+      "degree": "MSN, Family Nurse Practitioner",
+      "institution": "Desert Ridge University",
+      "location": "Las Cruces, NM",
+      "start_date": "08/2008",
+      "end_date": "05/2010",
+      "graduation_year": "2010"
+    },
+    {
+      "degree": "DNP",
+      "institution": "Northwest Health Sciences University",
+      "location": "Boise, ID",
+      "start_date": "08/2014",
+      "end_date": "05/2017",
+      "graduation_year": "2017"
+    }
+  ],
+  "postgraduate_training": [],
+  "licensure": [
+    {
+      "type": "State License",
+      "state": "Idaho",
+      "license_number": "RN-204883",
+      "status": "Active",
+      "expiration_date": "06/30/2027"
+    },
+    {
+      "type": "State License",
+      "state": "Idaho",
+      "license_number": "APRN-03316",
+      "status": "Active",
+      "expiration_date": "06/30/2027"
+    },
+    {
+      "type": "State License",
+      "state": "New Mexico",
+      "license_number": "NM-RN-557190",
+      "status": "Inactive",
+      "expiration_date": "03/31/2021"
+    },
+    {
+      "type": "DEA",
+      "state": "Idaho",
+      "license_number": "BM1974620",
+      "status": "Active",
+      "expiration_date": "02/28/2028"
+    }
+  ],
+  "board_certifications": [
+    {
+      "board": "American Nurses Credentialing Center",
+      "specialty": "Family Nurse Practitioner (FNP-BC)",
+      "status": "Certified",
+      "start_date": "11/2010",
+      "end_date": "10/2028"
+    }
+  ],
+  "employment_history": [
+    {
+      "position": "Registered Nurse, Medical-Surgical Unit",
+      "employer": "Cibola General Hospital",
+      "location": "Grants, NM",
+      "start_date": "06/2006",
+      "end_date": "12/2010"
+    },
+    {
+      "position": "Family Nurse Practitioner",
+      "employer": "Sandia Family Care Clinic",
+      "location": "Albuquerque, NM",
+      "start_date": "01/2011",
+      "end_date": "12/2018"
+    },
+    {
+      "position": "Family Nurse Practitioner",
+      "employer": "Treasure Valley Primary Care",
+      "location": "Boise, ID",
+      "start_date": "01/2021",
+      "end_date": "Present"
+    }
+  ],
+  "hospital_privileges": [
+    {
+      "hospital": "Treasure Valley Medical Center",
+      "status": "Active",
+      "start_date": "04/2021",
+      "end_date": null
+    },
+    {
+      "hospital": "Sandia Mountain Regional Hospital",
+      "status": "Expired",
+      "start_date": "01/2011",
+      "end_date": "12/2018"
+    }
+  ],
+  "languages_spoken": [
+    "English",
+    "Spanish"
+  ],
+  "clinical_interests": [
+    "Women's health",
+    "Chronic disease management",
+    "Preventive care",
+    "Adolescent medicine"
+  ],
+  "peer_review_notes": [
+    "Careful, patient-centered visits with clear follow-up plans",
+    "Reliable collaboration with physicians on complex cases"
+  ],
+  "peer_references": [
+    {
+      "name": "Dr. Helen Ostrowski",
+      "position": "Medical Director",
+      "institution": "Treasure Valley Primary Care",
+      "phone": "(208) 555-0177",
+      "email": "hostrowski@example.org"
+    },
+    {
+      "name": "Dr. Frank Delgado",
+      "position": "Supervising Physician",
+      "institution": "Sandia Family Care Clinic",
+      "phone": "(505) 555-0121",
+      "email": "fdelgado@example.org"
+    }
+  ],
+  "publications": [],
+  "professional_liability_insurance": {
+    "carrier": "NursePro Liability Trust",
+    "policy_number": "NPL-774210",
+    "coverage_amount": "$1M/$3M",
+    "effective_start_date": "01/01/2026",
+    "effective_end_date": "12/31/2026"
+  },
+  "previous_insurance": [],
+  "professional_concerns": null,
+  "has_malpractice_history": false,
+  "has_license_disciplinary_action": false,
+  "has_criminal_history": false,
+  "has_military_service": false
+}

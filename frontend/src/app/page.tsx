@@ -1,107 +1,83 @@
-"use client";
-
-import { CheckCircle2, Clock, Brain } from "lucide-react";
 import Link from "next/link";
+import { FileSearch, GitCompareArrows, Send, UserCheck, type LucideIcon } from "lucide-react";
+import HeroStage from "@/components/landing/hero-stage";
+import { ButtonLink, LINK_CLASS, StatePill, type StateTone } from "@/components/ui";
+
+const STEPS: { name: string; text: string; icon: LucideIcon }[] = [
+  { name: "Read", text: "Text and identifiers are extracted from the provider's CV or scanned document.", icon: FileSearch },
+  { name: "Match", text: "Each form field is matched to provider data using rules, past corrections, and AI.", icon: GitCompareArrows },
+  { name: "Confirm", text: "Values the system is unsure about wait for a person. Nothing uncertain is filled silently.", icon: UserCheck },
+  { name: "Submit", text: "Download the completed PDF or send it to an administrator for approval.", icon: Send },
+];
+
+const SPECIMEN: { label: string; value: string; tone: StateTone; status: string }[] = [
+  { label: "Name", value: "Jane Example, MD", tone: "auto", status: "Auto-filled" },
+  { label: "NPI", value: "1234567890", tone: "review", status: "Needs review" },
+];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center bg-white text-gray-900">
-      {/* Hero Section */}
-      <section className="flex flex-col items-center text-center px-6 py-20">
-        {/* Logo */}
-        <div className="flex flex-col items-center mb-6">
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl mb-2">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="#2563eb"
-              className="w-8 h-8"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3 13h3l2-5 3 9 2-4h5"
-              />
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M21 13a9 9 0 1 0-18 0 9 9 0 0 0 18 0z"
-              />
-            </svg>
+    <main className="mx-auto w-full max-w-[1400px] px-3 pb-10 sm:px-5">
+      <div className="mt-3 flex items-center justify-between rounded-lg bg-surface px-5 py-3 shadow-card">
+        <span className="text-xl font-semibold">FormAI</span>
+        <Link href="/login" className={LINK_CLASS}>
+          Login
+        </Link>
+      </div>
+
+      <HeroStage className="mt-3 lg:min-h-[620px]">
+        <div className="relative max-w-[640px] px-6 pt-12 pb-8 sm:px-10 lg:pt-20">
+          <h1 className="text-[clamp(2.25rem,1.7rem+2.4vw,3.75rem)]">
+            <span className="text-primary">Automate Healthcare Licensing</span> &amp; Credentialing in Minutes
+          </h1>
+          <p className="mt-4 max-w-[46ch] text-lg text-muted">
+            No more repetitive data entry. Upload a provider document and a fillable form, then confirm only the
+            values that need a person.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href="/signup">Sign Up</ButtonLink>
+            <ButtonLink href="/login" variant="secondary">
+              Login
+            </ButtonLink>
           </div>
-          <span className="text-xl font-semibold text-gray-800">FormAI</span>
         </div>
 
-        {/* Headline */}
-        <h1 className="text-2xl sm:text-3xl font-semibold mb-4">
-          Automate Healthcare Licensing & Credentialing in Minutes
-        </h1>
-        <p className="text-gray-600 max-w-2xl mb-8">
-          No more repetitive data entry. Our AI agent fills out complex
-          licensing and credentialing forms automatically—fast, accurate, and
-          secure.
-        </p>
+        <figure className="relative px-6 pb-12 sm:px-10 lg:absolute lg:right-8 lg:bottom-10 lg:w-[300px] lg:p-0">
+          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {SPECIMEN.map((row, index) => (
+              <div key={row.label} className="float-card min-w-0 rounded-lg bg-surface p-4 shadow-float" style={{ animationDelay: `${index * -2.4}s` }}>
+                <dt className="text-sm text-muted">{row.label}</dt>
+                <dd className="mt-0.5 mb-2 font-semibold break-words tabular-nums">{row.value}</dd>
+                <StatePill tone={row.tone}>{row.status}</StatePill>
+              </div>
+            ))}
+          </dl>
+          <figcaption className="sr-only">Illustration of a reviewed record</figcaption>
+        </figure>
+      </HeroStage>
 
-        {/* Buttons */}
-        <div className="flex gap-4">
-          <Link
-            href="/login"
-            className="bg-blue-600 text-white font-medium px-6 py-2 rounded-md hover:bg-blue-700 transition"
-          >
-            Login
-          </Link>
-          <Link
-            href="/signup"
-            className="border border-blue-600 text-blue-600 font-medium px-6 py-2 rounded-md hover:bg-blue-50 transition"
-          >
-            Sign Up
-          </Link>
-        </div>
+      <section aria-labelledby="how" className="mt-8">
+        <h2 id="how" className="text-2xl">
+          How a file moves
+        </h2>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(({ name, text, icon: Icon }, index) => (
+            <li key={name} className="flex flex-col rounded-lg bg-surface p-5 shadow-card">
+              <span className="flex items-center justify-between">
+                <span className="grid size-10 place-items-center rounded-md bg-surface-2 text-primary">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <span className="text-sm tabular-nums text-muted">{index + 1}</span>
+              </span>
+              <h3 className="mt-4 text-lg">{name}</h3>
+              <p className="mt-1 text-sm text-muted">{text}</p>
+            </li>
+          ))}
+        </ol>
+        <ButtonLink href="/signup" className="mt-6">
+          Sign Up
+        </ButtonLink>
       </section>
-
-      {/* Features Section */}
-      <section className="w-full bg-gray-50 py-16 px-6">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          {/* Feature 1 */}
-          <div className="flex flex-col items-center">
-            <div className="p-4 bg-blue-50 text-blue-600 rounded-2xl mb-4">
-              <Clock size={32} />
-            </div>
-            <h2 className="text-lg font-semibold mb-2">Save Time</h2>
-            <p className="text-gray-600 text-sm max-w-xs">
-              Automate form filling across state licensing, hospital
-              credentialing, and payer enrollment.
-            </p>
-          </div>
-
-          {/* Feature 2 */}
-          <div className="flex flex-col items-center">
-            <div className="p-4 bg-blue-50 text-blue-600 rounded-2xl mb-4">
-              <Brain size={32} />
-            </div>
-            <h2 className="text-lg font-semibold mb-2">AI-Driven</h2>
-            <p className="text-gray-600 text-sm max-w-xs">
-              Extracts and maps provider data to the correct fields with zero
-              manual effort.
-            </p>
-          </div>
-
-          {/* Feature 3 */}
-          <div className="flex flex-col items-center">
-            <div className="p-4 bg-blue-50 text-blue-600 rounded-2xl mb-4">
-              <CheckCircle2 size={32} />
-            </div>
-            <h2 className="text-lg font-semibold mb-2">
-              Accuracy & Compliance
-            </h2>
-            <p className="text-gray-600 text-sm max-w-xs">
-              Built to ensure error-free, regulation-aligned submissions.
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
+    </main>
   );
 }

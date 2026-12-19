@@ -9,6 +9,7 @@ from sqlalchemy import text
 
 from api import create_app
 from api.auth import AUDIENCE, ISSUER
+from api.models import Job
 from api.storage import LocalStorage, user_prefix
 from credentialing.llm import LocalProvider
 from credentialing.ocr import LocalPdfOcr
@@ -150,6 +151,23 @@ def test_admin_requires_role_and_decides(client, form_bytes, cv_bytes):
     assert client.post(f"/api/jobs/{job_id}/finalize", headers=owner).status_code == 409
 
 
+def test_review_payload_includes_bbox(client, form_bytes, cv_bytes):
+    job_id = make_job(client, form_bytes, cv_bytes)
+    field = client.get(f"/api/jobs/{job_id}", headers=token("a@example.com")).json["fields"][0]
+    assert len(field["bbox"]) == 4
+
+
+def test_admin_job_detail_requires_admin(client, form_bytes, cv_bytes):
+    job_id = make_job(client, form_bytes, cv_bytes)
+    owner = token("a@example.com")
+    client.post(f"/api/jobs/{job_id}/finalize", headers=owner)
+    assert client.get(f"/api/admin/jobs/{job_id}", headers=owner).status_code == 403
+    detail = client.get(f"/api/admin/jobs/{job_id}", headers=token("admin@example.com")).json
+    assert detail["email"] == "a@example.com"
+    assert all(f["band"] in ("needs_review", "reviewed") for f in detail["low_confidence_fields"])
+    assert "provider" not in detail
+
+
 def test_form_without_widgets_fails_job_cleanly(client, cv_bytes):
     job_id = make_job(client, cv_bytes, cv_bytes)
     job = client.get(f"/api/jobs/{job_id}", headers=token("a@example.com")).json
@@ -173,3 +191,25 @@ def test_correction_feeds_future_mapping(app, client, form_bytes, cv_bytes):
     client.post(f"/api/jobs/{first}/finalize", headers=headers)
     assert client.delete(f"/api/jobs/{first}", headers=headers).status_code == 204
     assert client.get(f"/api/jobs/{first}", headers=headers).status_code == 404
+
+
+def test_extension_map(app, client, form_bytes, cv_bytes, record):
+    headers = token("a@example.com")
+    inputs = [
+        {"index": 0, "tag": "input", "type": "text", "name": "fullname", "label": "Full Name"},
+        {"index": 1, "tag": "input", "type": "email", "name": "email", "label": "Email"},
+        {"index": 2, "tag": "input", "type": "text", "name": "npi", "label": "NPI Number"},
+    ]
+    assert client.post("/api/extension/map", json={"fields": inputs}).status_code == 401
+    missing = client.post("/api/extension/map", json={"fields": inputs}, headers=headers)
+    assert missing.status_code == 404 and "No finished application" in missing.json["error"]
+
+    job_id = make_job(client, form_bytes, cv_bytes)
+    with app.extensions["services"].session() as session:  # offline OCR may not find every value; use a full record
+        session.get(Job, job_id).record = record
+    response = client.post("/api/extension/map", json={"fields": inputs}, headers=headers)
+    assert response.status_code == 200, response.json
+    got = {r["index"]: r for r in response.json["results"]}
+    assert {0, 1, 2} <= set(got), got
+    assert all(r["value"] and r["band"] in ("auto_fill", "needs_review") for r in got.values())
+    assert client.post("/api/extension/map", json={"fields": inputs}, headers=token("b@example.com")).status_code == 404

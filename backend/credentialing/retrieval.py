@@ -6,10 +6,12 @@ with reciprocal rank fusion because the server-side RRF retriever needs a paid l
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import math
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Callable, Protocol
 
 from .config import Settings
@@ -28,7 +30,30 @@ class Confirmed:
     score: float
 
 
+class CachedEmbedder:
+    """Embeds in batches and remembers results, so per-field search costs few API calls."""
+
+    def __init__(self, embed: Callable[[list[str]], list[list[float]]], batch_size: int = 100, max_entries: int = 5000):
+        self._embed = embed
+        self._batch_size = batch_size
+        self._max_entries = max_entries
+        self._cache: dict[str, list[float]] = {}
+
+    def prime(self, texts: list[str]) -> None:
+        missing = list(dict.fromkeys(t for t in texts if t not in self._cache))
+        if len(self._cache) + len(missing) > self._max_entries:
+            self._cache.clear()
+        for start in range(0, len(missing), self._batch_size):
+            batch = missing[start : start + self._batch_size]
+            self._cache.update(zip(batch, self._embed(batch)))
+
+    def __call__(self, texts: list[str]) -> list[list[float]]:
+        self.prime(texts)
+        return [self._cache[text] for text in texts]
+
+
 class RetrievalStore(Protocol):
+    def prime(self, queries: list[str]) -> None: ...
     def index_chunks(self, job_id: str, chunks: list[str]) -> None: ...
     def search_chunks(self, job_id: str, query: str, k: int = 3) -> list[str]: ...
     def add_confirmed(self, descriptor: str, chosen_key: str) -> None: ...
@@ -72,6 +97,7 @@ def _similarity(a: str, b: str) -> float:
 
 
 class NullStore:
+    def prime(self, queries): ...
     def index_chunks(self, job_id, chunks): ...
     def search_chunks(self, job_id, query, k=3): return []
     def add_confirmed(self, descriptor, chosen_key): ...
@@ -82,10 +108,18 @@ class NullStore:
 class InMemoryStore:
     """Same behaviour as Elasticsearch, per process, for local mode and tests."""
 
-    def __init__(self, embed: Callable[[list[str]], list[list[float]]]):
+    def __init__(self, embed: Callable[[list[str]], list[list[float]]], path: Path | None = None):
         self._embed = embed
+        self._path = path
         self._chunks: dict[str, list[tuple[str, list[float]]]] = {}
         self._confirmed: dict[tuple[str, str], list[float]] = {}
+        if path and path.exists():
+            for descriptor, chosen_key in json.loads(path.read_text(encoding="utf-8")):
+                self._confirmed[(descriptor, chosen_key)] = []
+
+    def prime(self, queries):
+        if hasattr(self._embed, "prime"):
+            self._embed.prime(queries)
 
     def index_chunks(self, job_id, chunks):
         if chunks:
@@ -103,6 +137,9 @@ class InMemoryStore:
 
     def add_confirmed(self, descriptor, chosen_key):
         self._confirmed[(descriptor, chosen_key)] = self._embed([descriptor])[0]
+        if self._path:  # Form labels and record keys only, never provider values.
+            self._path.parent.mkdir(parents=True, exist_ok=True)
+            self._path.write_text(json.dumps(sorted(self._confirmed)), encoding="utf-8")
 
     def search_confirmed(self, query, k=3):
         ranked = sorted(
@@ -119,6 +156,10 @@ class ElasticStore:
         self._client = client
         self._embed = embed
         self._ensure_indices()
+
+    def prime(self, queries):
+        if hasattr(self._embed, "prime"):
+            self._embed.prime(queries)
 
     def _ensure_indices(self) -> None:
         vector = {"type": "dense_vector", "dims": EMBEDDING_DIMS, "index": True, "similarity": "cosine"}
@@ -201,6 +242,7 @@ class ResilientStore:
             log.warning("retrieval %s failed: %s", method, type(exc).__name__)
             return default
 
+    def prime(self, queries): self._guard("prime", None, queries)
     def index_chunks(self, job_id, chunks): self._guard("index_chunks", None, job_id, chunks)
     def search_chunks(self, job_id, query, k=3): return self._guard("search_chunks", [], job_id, query, k)
     def add_confirmed(self, descriptor, chosen_key): self._guard("add_confirmed", None, descriptor, chosen_key)
@@ -209,8 +251,9 @@ class ResilientStore:
 
 
 def build_store(settings: Settings, embed: Callable[[list[str]], list[list[float]]]) -> RetrievalStore:
+    embed = CachedEmbedder(embed)
     if not settings.elasticsearch_url:
-        return InMemoryStore(embed)
+        return ResilientStore(InMemoryStore(embed, settings.data_dir / "confirmed_mappings.json"))
     try:
         from elasticsearch import Elasticsearch
 
