@@ -11,6 +11,8 @@ from sqlalchemy import select
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from credentialing.fields import describe
+from credentialing.llm import LocalProvider
+from credentialing.mapping import Mapper
 from credentialing.fill import fill_pdf
 from credentialing.pipeline import filled_values
 
@@ -281,6 +283,23 @@ def admin_jobs():
         return jsonify(jobs=[{**_summary(j), "applicant": j.user.name or j.user.email, "email": j.user.email} for j in jobs])
 
 
+@bp.get("/api/admin/jobs/<job_id>")
+@admin_required
+def admin_job(job_id: str):
+    with services().session() as session:
+        job = session.get(Job, job_id)
+        if not job or job.status != "completed":
+            return jsonify(error="Not found"), 404
+        services().audit(session, g.email, "job_opened_admin", job_id)
+        low_confidence = sorted(
+            (item for item in job.fields if item["band"] in ("needs_review", "reviewed")),
+            key=lambda item: item["confidence"],
+        )
+        return jsonify(
+            {**_summary(job), "applicant": job.user.name or job.user.email, "email": job.user.email, "low_confidence_fields": low_confidence}
+        )
+
+
 @bp.get("/api/admin/jobs/<job_id>/pdf")
 @admin_required
 def admin_pdf(job_id: str):
@@ -307,3 +326,48 @@ def admin_decision(job_id: str):
         job.review_status, job.review_note = decision, str(data.get("note", ""))[:1000] or None
         svc.audit(session, g.email, f"job_{decision}", job_id)
         return jsonify(_summary(job))
+
+
+# --- Browser extension (demo) ------------------------------------------------------------------
+
+_EXT_MAX_FIELDS = 300
+
+
+@bp.post("/api/extension/map")
+@login_required
+def extension_map():
+    """Map web form inputs to the user's most recent finished job's provider record (offline rules only)."""
+    inputs = (request.get_json(silent=True) or {}).get("fields")
+    if not isinstance(inputs, list) or not inputs:
+        return jsonify(error="Send a non-empty list of fields."), 400
+    svc = services()
+    with svc.session() as session:
+        job = session.scalars(
+            select(Job)
+            .where(Job.user_id == g.user_id, Job.status.in_(("needs_review", "completed")), Job.record.is_not(None))
+            .order_by(Job.created_at.desc())
+        ).first()
+        if not job:
+            return jsonify(error="No finished application yet. Process a CV in FormAI first."), 404
+        record, job_id = job.record, job.id
+        svc.audit(session, g.email, "extension_fill", job_id)
+
+    fields, by_id = [], {}
+    for item in inputs[:_EXT_MAX_FIELDS]:
+        if not isinstance(item, dict) or not isinstance(item.get("index"), int):
+            continue
+        text = lambda k: str(item.get(k) or "").strip()[:200]  # noqa: E731
+        label = text("label") or text("aria_label") or text("placeholder") or text("name") or text("id")
+        fid = f"web{item['index']}"
+        kind = "checkbox" if text("type") in ("checkbox", "radio") else "text"
+        by_id[fid] = item["index"]
+        fields.append({
+            "id": fid, "page": 0, "field_name": label, "field_type": kind,
+            "bbox": [0, 0, 0, 0], "label": label, "section": None, "context": None,
+        })
+    mapper = Mapper(LocalProvider(), svc.settings)
+    results = mapper.map(fields, record)
+    return jsonify(results=[
+        {"index": by_id[r["id"]], "value": r.get("value"), "confidence": r.get("confidence", 0.0), "band": r["band"]}
+        for r in results if r.get("value") not in (None, "")
+    ])

@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/lib/cn";
-
-
-import { getProviders, signIn } from "next-auth/react";
-import { FcGoogle } from "react-icons/fc";  // ✅ Google icon
 import React from "react";
-
+import { getProviders, signIn } from "next-auth/react";
+import { FcGoogle } from "react-icons/fc";
+import { cn } from "@/lib/cn";
+import { Button as BaseButton, INPUT_CLASS } from "@/components/ui";
 
 type AuthCardProps = {
   title: string;
@@ -18,73 +16,30 @@ type AuthCardProps = {
 
 export default function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white shadow-xl rounded-2xl border border-slate-200 p-8">
-          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-          {subtitle ? <p className="text-slate-600 mt-1">{subtitle}</p> : null}
-          <div className="mt-6">{children}</div>
-        </div>
-        {footer ? (
-          <div className="text-center text-sm text-slate-600 mt-4">{footer}</div>
-        ) : null}
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-10">
+      <Link href="/" className="text-xl font-semibold">
+        FormAI
+      </Link>
+      <div className="mt-5 rounded-lg border border-border bg-surface p-6 shadow-card">
+        <h1 className="text-2xl">{title}</h1>
+        {subtitle ? <p className="mt-1 text-muted">{subtitle}</p> : null}
+        <div className="mt-6">{children}</div>
       </div>
-    </div>
+      {footer ? <div className="mt-4 text-center text-sm text-muted">{footer}</div> : null}
+    </main>
   );
 }
 
-export function Input({
-  className,
-  ...props
-}: React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <input
-      className={cn(
-        "block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent",
-        className
-      )}
-      {...props}
-    />
-  );
+export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
+  return <input className={cn(INPUT_CLASS, "mt-1", className)} {...props} />;
 }
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return (
-    <label
-      className={cn("mb-1 block text-sm font-medium text-slate-700", className)}
-      {...props}
-    />
-  );
+  return <label className={cn("block text-sm font-medium", className)} {...props} />;
 }
 
-export function Button({
-  className,
-  ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return (
-    <button
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-white font-medium shadow-sm hover:bg-indigo-700 active:bg-indigo-800 disabled:opacity-50 disabled:cursor-not-allowed transition",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-export function Divider({ text = "or" }: { text?: string }) {
-  return (
-    <div className="relative my-6">
-      <div className="absolute inset-0 flex items-center" aria-hidden="true">
-        <div className="w-full border-t border-slate-200" />
-      </div>
-      <div className="relative flex justify-center">
-        <span className="bg-white px-2 text-xs uppercase tracking-wider text-slate-500">
-          {text}
-        </span>
-      </div>
-    </div>
-  );
+export function Button({ className, ...props }: React.ComponentProps<"button">) {
+  return <BaseButton className={cn("w-full", className)} {...props} />;
 }
 
 export function OAuthRow() {
@@ -99,16 +54,11 @@ export function OAuthRow() {
   if (!enabled) return null;
 
   return (
-    <div className="grid grid-cols-1 gap-3">
-      <button
-        type="button"
-        onClick={() => signIn("google", { callbackUrl: "/home" })}
-        className="flex items-center justify-center gap-2 w-full rounded-lg border border-gray-300 bg-white py-2 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition"
-      >
-        <FcGoogle className="text-xl" />
+    <div className="border-t border-border pt-4">
+      <BaseButton variant="secondary" className="w-full" onClick={() => signIn("google", { callbackUrl: "/home" })}>
+        <FcGoogle className="text-xl" aria-hidden="true" />
         Continue with Google
-      </button>
+      </BaseButton>
     </div>
   );
 }
-

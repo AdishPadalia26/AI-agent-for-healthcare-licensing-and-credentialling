@@ -10,8 +10,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from credentialing.config import Settings
-from credentialing.llm import LLMError, LLMProvider, build_llm
+from credentialing.llm import LLMError, LLMProvider, build_embedder, build_llm
 from credentialing.ocr import OcrError, OcrProvider, build_ocr
+from credentialing.mapping import FormMemory
 from credentialing.pipeline import FormError, run_pipeline
 from credentialing.retrieval import RetrievalStore, build_store
 
@@ -49,13 +50,13 @@ class Services:
     @property
     def ocr(self) -> OcrProvider:
         if self._ocr is None:
-            self._ocr = build_ocr(self.settings)
+            self._ocr = build_ocr(self.settings, self.llm)
         return self._ocr
 
     @property
     def store(self) -> RetrievalStore:
         if self._store is None:
-            self._store = build_store(self.settings, self.llm.embed)
+            self._store = build_store(self.settings, build_embedder(self.settings, self.llm))
         return self._store
 
     @contextmanager
@@ -85,6 +86,7 @@ class Services:
             self._pool.submit(self.process, job_id)
 
     def _set_status(self, job_id: str, status: str) -> None:
+        log.info("job %s: stage %s", job_id[:8], status)
         with self.session() as session:
             session.get(Job, job_id).status = status
 
@@ -102,10 +104,12 @@ class Services:
                 self.settings,
                 job_id=job_id,
                 on_stage=lambda stage: self._set_status(job_id, stage),
+                memory=FormMemory(self.settings.data_dir / "form_memory"),
             )
             filled_key = f"{cv_key.rsplit('/', 1)[0]}/filled.pdf"
             self.storage.put(filled_key, result.filled_pdf)
             pending = any(item["band"] == "needs_review" for item in result.mapped)
+            log.info("job %s: done, %s widgets written, %s warnings", job_id[:8], result.report.written, len(result.warnings))
             with self.session() as session:
                 job = session.get(Job, job_id)
                 job.record = result.record

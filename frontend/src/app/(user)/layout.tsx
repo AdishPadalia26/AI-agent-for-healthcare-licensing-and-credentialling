@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Sidebar from "../../components/sidebar";
+import AppShell from "@/components/app-shell";
 
 export const metadata: Metadata = {
   title: "FormAI",
@@ -11,10 +11,5 @@ export default function UserLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      {children}
-    </div>
-  );
+  return <AppShell>{children}</AppShell>;
 }

@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from typing import Any, Callable
 
-from .llm import LLMError, LLMProvider
+from .llm import LLMError, LLMProvider, LocalProvider
 from .ocr import OcrResult
 from .schema import coerce_record
 from .validators import DOB_RE, EMAIL_RE, NPI_RE, PHONE_RE, digits, is_dob, is_email, is_npi, is_phone
@@ -53,8 +53,8 @@ def build_provider_record(ocr: OcrResult, llm: LLMProvider) -> dict[str, Any]:
     try:
         raw = llm.extract_provider(ocr.text)
     except LLMError as exc:
-        warnings.append(f"LLM extraction failed, using OCR evidence only: {exc}")
-        raw = {}
+        warnings.append(f"LLM extraction failed, using labelled text only: {exc}")
+        raw = LocalProvider().extract_provider(ocr.text)
     record = coerce_record(raw)
     contact = record["contact_information"]
 
@@ -86,6 +86,7 @@ def build_provider_record(ocr: OcrResult, llm: LLMProvider) -> dict[str, Any]:
             "llm_model": llm.name,
         },
         _warnings=warnings,
+        _from_image=ocr.from_image,
         kv_raw=ocr.kv,
         full_text=text,
         tables=ocr.tables,

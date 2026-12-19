@@ -1,0 +1,197 @@
+{
+  "full_name": "Naomi Keziah Abrams, MD",
+  "date_of_birth": "04/09/1973",
+  "place_of_birth": "Baltimore, MD",
+  "citizenship": "United States",
+  "gender": "Female",
+  "race": "White",
+  "ethnicity": "Not Hispanic or Latino",
+  "ssn": "900-55-7741",
+  "marital_status": "Married",
+  "npi": "7418620937",
+  "ecfmg_certification_number": null,
+  "ecfmg_issue_date": null,
+  "contact_information": {
+    "address": "3016 Ashgrove Terrace, Richmond, VA 23221",
+    "phone": "(804) 555-0139",
+    "email": "naomi.abrams@example.org"
+  },
+  "other_names": [],
+  "address_history": [
+    {
+      "address": "3016 Ashgrove Terrace, Richmond, VA 23221",
+      "start_date": "01/2011",
+      "end_date": "Present"
+    },
+    {
+      "address": "2104 Pinecrest Drive, Richmond, VA 23225",
+      "start_date": "07/2000",
+      "end_date": "12/2010"
+    }
+  ],
+  "education": [
+    {
+      "degree": "BA Psychology",
+      "institution": "Harbor Crest College",
+      "location": "Baltimore, MD",
+      "start_date": "08/1991",
+      "end_date": "05/1995",
+      "graduation_year": "1995"
+    },
+    {
+      "degree": "MD",
+      "institution": "Piedmont University School of Medicine",
+      "location": "Richmond, VA",
+      "start_date": "08/1995",
+      "end_date": "05/1999",
+      "graduation_year": "1999"
+    }
+  ],
+  "postgraduate_training": [
+    {
+      "type": "Internship",
+      "specialty": "Internal Medicine",
+      "institution": "Riverside Community Hospital",
+      "start_date": "07/1999",
+      "end_date": "06/2000"
+    },
+    {
+      "type": "Residency",
+      "specialty": "Psychiatry",
+      "institution": "Old Dominion Behavioral Health Center",
+      "start_date": "07/2000",
+      "end_date": "06/2004"
+    },
+    {
+      "type": "Fellowship",
+      "specialty": "Child and Adolescent Psychiatry",
+      "institution": "Northlake Child Study Institute",
+      "start_date": "07/2004",
+      "end_date": "06/2006"
+    }
+  ],
+  "licensure": [
+    {
+      "type": "State License",
+      "state": "Virginia",
+      "license_number": "0101237841",
+      "status": "Active",
+      "expiration_date": "06/30/2027"
+    },
+    {
+      "type": "State License",
+      "state": "Maryland",
+      "license_number": "D-44812",
+      "status": "Inactive",
+      "expiration_date": "06/30/2024"
+    },
+    {
+      "type": "DEA",
+      "state": "Virginia",
+      "license_number": "BA4418293",
+      "status": "Active",
+      "expiration_date": "08/31/2027"
+    }
+  ],
+  "board_certifications": [
+    {
+      "board": "American Board of Psychiatry and Neurology",
+      "specialty": "Psychiatry",
+      "status": "Certified",
+      "start_date": "10/2004",
+      "end_date": "12/2034"
+    },
+    {
+      "board": "American Board of Psychiatry and Neurology",
+      "specialty": "Child and Adolescent Psychiatry",
+      "status": "Certified",
+      "start_date": "10/2006",
+      "end_date": "12/2036"
+    }
+  ],
+  "employment_history": [
+    {
+      "position": "Staff Psychiatrist",
+      "employer": "Cedar Pines Behavioral Health",
+      "location": "Richmond, VA",
+      "start_date": "07/2006",
+      "end_date": "06/2010"
+    },
+    {
+      "position": "Medical Director, Outpatient Psychiatry",
+      "employer": "Riverbend Mental Health Clinic",
+      "location": "Richmond, VA",
+      "start_date": "07/2010",
+      "end_date": "12/2016"
+    },
+    {
+      "position": "Assistant Professor of Psychiatry",
+      "employer": "Piedmont University School of Medicine",
+      "location": "Richmond, VA",
+      "start_date": "01/2011",
+      "end_date": "Present"
+    },
+    {
+      "position": "Attending Psychiatrist",
+      "employer": "Old Dominion Behavioral Health Center",
+      "location": "Richmond, VA",
+      "start_date": "01/2017",
+      "end_date": "Present"
+    }
+  ],
+  "hospital_privileges": [
+    {
+      "hospital": "Old Dominion Behavioral Health Center",
+      "status": "Active",
+      "start_date": "07/2006",
+      "end_date": null
+    },
+    {
+      "hospital": "Riverside Community Hospital",
+      "status": "Active",
+      "start_date": "03/2008",
+      "end_date": null
+    },
+    {
+      "hospital": "Northlake Medical Center",
+      "status": "Expired",
+      "start_date": "05/2010",
+      "end_date": "12/2016"
+    }
+  ],
+  "languages_spoken": [
+    "English",
+    "German"
+  ],
+  "clinical_interests": [
+    "Adolescent depression",
+    "Mood disorders",
+    "Consultation-liaison psychiatry"
+  ],
+  "peer_review_notes": [
+    "Thoughtful family meetings and careful medication management"
+  ],
+  "peer_references": [
+    {
+      "name": "Dr. Paul Gerstein",
+      "position": "Chief Medical Officer",
+      "institution": "Old Dominion Behavioral Health Center",
+      "phone": "(804) 555-0161",
+      "email": "pgerstein@example.org"
+    }
+  ],
+  "publications": [],
+  "professional_liability_insurance": {
+    "carrier": "Commonwealth Physicians Mutual Insurance Co.",
+    "policy_number": "CPM-662190",
+    "coverage_amount": "$1M/$3M",
+    "effective_start_date": "01/01/2026",
+    "effective_end_date": "12/31/2026"
+  },
+  "previous_insurance": [],
+  "professional_concerns": null,
+  "has_malpractice_history": false,
+  "has_license_disciplinary_action": false,
+  "has_criminal_history": false,
+  "has_military_service": false
+}

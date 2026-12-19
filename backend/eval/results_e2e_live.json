@@ -1,0 +1,53 @@
+{
+  "mode": "live openai/gpt-oss-120b",
+  "runs": {
+    "colorado:p2": {
+      "form_role": "held back",
+      "seconds": 496.9,
+      "boxes_in_form": 746,
+      "bands": {
+        "needs_review": 18,
+        "blank": 651,
+        "auto_fill": 77
+      },
+      "values_written_to_pdf": 112,
+      "auto_fill_precision_pct": 100.0,
+      "wrong_auto_fills": 0,
+      "coverage_of_answerable_pct": 98.1,
+      "review_precision_pct": 100.0,
+      "answerable": 54,
+      "outcomes": {
+        "correct_review": 6,
+        "ok_blank": 76,
+        "correct_auto": 47,
+        "missed": 1
+      },
+      "by_layer": {
+        "none": {
+          "ok_blank": 29,
+          "missed": 1
+        },
+        "rule": {
+          "correct_review": 3,
+          "correct_auto": 3
+        },
+        "rule_repeated": {
+          "ok_blank": 2,
+          "correct_review": 1
+        },
+        "section_guard": {
+          "ok_blank": 1
+        },
+        "structure": {
+          "correct_auto": 44,
+          "correct_review": 2
+        },
+        "structure_blank": {
+          "ok_blank": 44
+        }
+      },
+      "warnings": [],
+      "errors": []
+    }
+  }
+}

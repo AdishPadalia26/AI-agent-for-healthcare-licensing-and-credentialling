@@ -1,17 +1,62 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { FileText } from "lucide-react";
-import { STATUS_LABELS, api, type JobSummary } from "@/lib/api";
+import { ConfirmDialog } from "@/components/dialogs";
+import { ButtonLink, EmptyState, ErrorState, LINK_CLASS, LoadingRows, PAGE_CLASS, Skeleton, StatePill, TopbarActions, type StateTone } from "@/components/ui";
+import { STATUS_LABELS, api, relativeTime, type JobSummary } from "@/lib/api";
 
-const REVIEW_LABELS = { pending: "Awaiting admin", approved: "Approved", rejected: "Rejected" };
+const DECISIONS = {
+  pending: { label: "Awaiting admin", tone: "pending" },
+  approved: { label: "Approved", tone: "auto" },
+  rejected: { label: "Rejected", tone: "failed" },
+} as const;
+const SELECT = "min-h-10 rounded-md border border-border-strong bg-surface px-2 text-sm";
+
+function statusTone(job: JobSummary): StateTone {
+  if (job.status === "failed") return "failed";
+  if (job.status === "completed") return "auto";
+  return job.status === "needs_review" ? "review" : "pending";
+}
+
+function BandBar({ job }: { job: JobSummary }) {
+  const { auto_fill: auto = 0, needs_review: review = 0, reviewed = 0, blank = 0 } = job.counts;
+  const total = auto + review + reviewed + blank;
+  if (!total) return <span className="text-sm text-muted">No fields yet</span>;
+  const width = (count: number) => `${(count / total) * 100}%`;
+  return (
+    <div className="w-40">
+      <div aria-hidden="true" className="flex h-1.5 overflow-hidden rounded-sm bg-blank-wash">
+        <span className="bg-ok" style={{ width: width(auto) }} />
+        <span className="bg-accent" style={{ width: width(reviewed) }} />
+        <span className="bg-warn" style={{ width: width(review) }} />
+      </div>
+      <p className="mt-1 text-xs tabular-nums text-muted">
+        {auto} auto, {reviewed} confirmed, {review} review, {blank} blank
+      </p>
+    </div>
+  );
+}
+
+function Kpi({ label, value }: { label: string; value: number | undefined }) {
+  return (
+    <div className="rounded-lg border border-border bg-surface p-4 shadow-card">
+      <p className="text-sm text-muted">{label}</p>
+      {value === undefined ? <Skeleton className="mt-2 h-7 w-12" /> : <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>}
+    </div>
+  );
+}
 
 export default function HistoryPage() {
   const [jobs, setJobs] = useState<JobSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState("all");
+  const [decision, setDecision] = useState("all");
+  const [deleting, setDeleting] = useState<JobSummary | null>(null);
+  const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
+    setError(null);
     try {
       setJobs((await api<{ jobs: JobSummary[] }>("jobs")).jobs);
     } catch (err) {
@@ -21,112 +66,141 @@ export default function HistoryPage() {
 
   useEffect(() => void load(), [load]);
 
-  async function remove(job: JobSummary) {
-    if (!window.confirm(`Delete ${job.form_name} and its uploaded files? This cannot be undone.`)) return;
+  const count = (value: JobSummary["status"]) => jobs?.filter((job) => job.status === value).length;
+  const shown = useMemo(
+    () =>
+      jobs?.filter(
+        (job) =>
+          (status === "all" || job.status === status) &&
+          (decision === "all" || (job.status === "completed" && job.review_status === decision)),
+      ) ?? [],
+    [jobs, status, decision],
+  );
+
+  async function confirmDelete() {
+    if (!deleting) return;
+    setBusy(true);
     try {
-      await api(`jobs/${job.id}`, { method: "DELETE" });
+      await api(`jobs/${deleting.id}`, { method: "DELETE" });
+      setDeleting(null);
       await load();
     } catch (err) {
+      setDeleting(null);
       setError(err instanceof Error ? err.message : "Could not delete");
+    } finally {
+      setBusy(false);
     }
   }
 
-  const completed = jobs?.filter((job) => job.status === "completed").length ?? 0;
-
   return (
-    <div className="min-h-screen w-full bg-gray-50 px-6 py-10 flex flex-col items-center">
-      <div className="max-w-6xl w-full mb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="bg-gray-300 text-gray-800 p-2 rounded-full">
-            <FileText size={24} />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900">Form History</h1>
-        </div>
-        <p className="text-gray-700">View and manage all your submitted and in-progress forms</p>
-        {jobs && (
-          <div className="flex gap-6 mt-3 text-sm font-medium">
-            <span className="text-gray-900">
-              Total Forms: <span className="font-bold">{jobs.length}</span>
-            </span>
-            <span className="text-green-700">
-              Completed: <span className="font-bold">{completed}</span>
-            </span>
-            <span className="text-amber-700">
-              Incomplete: <span className="font-bold">{jobs.length - completed}</span>
-            </span>
+    <main className={PAGE_CLASS}>
+      <TopbarActions>
+        <ButtonLink href="/upload">New form</ButtonLink>
+      </TopbarActions>
+      <h1 className="text-3xl text-primary">Form History</h1>
+
+      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Kpi label="Total" value={jobs?.length} />
+        <Kpi label="Completed" value={count("completed")} />
+        <Kpi label="Needs review" value={count("needs_review")} />
+        <Kpi label="Failed" value={count("failed")} />
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-4">
+        <label className="flex items-center gap-2 text-sm">
+          Status
+          <select value={status} onChange={(event) => setStatus(event.target.value)} className={SELECT}>
+            <option value="all">All</option>
+            <option value="needs_review">Needs review</option>
+            <option value="completed">Completed</option>
+            <option value="failed">Failed</option>
+          </select>
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          Decision
+          <select value={decision} onChange={(event) => setDecision(event.target.value)} className={SELECT}>
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </label>
+      </div>
+
+      <div className="mt-4">
+        {error && <ErrorState message={error} onRetry={load} />}
+        {!jobs && !error && <LoadingRows label="Loading history" />}
+        {jobs?.length === 0 && (
+          <EmptyState title="No forms yet" action={<ButtonLink href="/upload">Upload your first CV</ButtonLink>}>
+            Forms you process will appear here.
+          </EmptyState>
+        )}
+        {jobs && jobs.length > 0 && shown.length === 0 && <EmptyState title="No forms match these filters" />}
+        {shown.length > 0 && (
+          <div className="overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
+            <table className="w-full min-w-[880px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-border text-muted">
+                  {["Form", "Status", "Fields", "Decision", "Updated", "Actions"].map((heading) => (
+                    <th key={heading} scope="col" className="px-4 py-2.5 font-medium">
+                      {heading}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((job) => {
+                  const done = job.status === "completed";
+                  const reviewable = done || job.status === "needs_review";
+                  return (
+                    <tr key={job.id} className="border-b border-border last:border-b-0">
+                      <td className="max-w-64 px-4 py-3">
+                        <p className="font-medium break-all">{job.form_name}</p>
+                        <p className="text-xs break-all text-muted">From {job.cv_name}</p>
+                        {job.error && <p className="mt-1 text-xs text-danger">{job.error}</p>}
+                        {job.review_note && <p className="mt-1 text-xs break-words text-muted">Note: {job.review_note}</p>}
+                      </td>
+                      <td className="px-4 py-3">
+                        <StatePill tone={statusTone(job)}>{STATUS_LABELS[job.status]}</StatePill>
+                      </td>
+                      <td className="px-4 py-3">
+                        <BandBar job={job} />
+                      </td>
+                      <td className="px-4 py-3">
+                        {done ? <StatePill tone={DECISIONS[job.review_status].tone}>{DECISIONS[job.review_status].label}</StatePill> : <span className="text-muted">Not submitted</span>}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap text-muted tabular-nums" title={job.updated_at}>
+                        {relativeTime(job.updated_at)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex gap-3 whitespace-nowrap">
+                          {job.status !== "failed" && (
+                            <Link href={`/upload?job=${job.id}`} className={LINK_CLASS}>
+                              {done ? "View" : "Continue"}
+                            </Link>
+                          )}
+                          {reviewable && (
+                            <a href={`/api/backend/jobs/${job.id}/pdf?download=1`} className={LINK_CLASS}>
+                              Download
+                            </a>
+                          )}
+                          <button onClick={() => setDeleting(job)} className="font-medium text-danger underline underline-offset-4">
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         )}
       </div>
 
-      {error && <p className="text-red-600 mb-4">{error}</p>}
-      {jobs?.length === 0 && (
-        <p className="text-gray-600">
-          No forms yet.{" "}
-          <Link className="text-blue-700 underline" href="/upload">
-            Upload your first CV
-          </Link>
-          .
-        </p>
-      )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl w-full">
-        {jobs?.map((job) => {
-          const done = job.status === "completed";
-          return (
-            <div key={job.id} className="bg-white rounded-lg shadow-md p-6 flex flex-col justify-between">
-              <div className="flex items-start justify-between mb-3 gap-2">
-                <h2 className="text-lg font-semibold text-gray-900 break-all">{job.form_name}</h2>
-                <span
-                  className={`text-xs px-2 py-1 rounded-full font-semibold whitespace-nowrap ${
-                    done ? "bg-green-200 text-green-800" : job.status === "failed" ? "bg-red-200 text-red-800" : "bg-amber-200 text-amber-800"
-                  }`}
-                >
-                  {done ? REVIEW_LABELS[job.review_status] : STATUS_LABELS[job.status]}
-                </span>
-              </div>
-              <p className="text-gray-700 text-sm mb-4 break-all">From {job.cv_name}</p>
-              {job.error && <p className="text-red-600 text-sm mb-4">{job.error}</p>}
-              {job.review_note && <p className="text-gray-700 text-sm mb-4">Note: {job.review_note}</p>}
-              {job.status === "needs_review" && (
-                <div className="mb-3">
-                  <div className="flex justify-between text-xs mb-1 text-gray-800 font-medium">
-                    <span>Progress</span>
-                    <span>{job.progress}%</span>
-                  </div>
-                  <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
-                    <div className="bg-black h-2" style={{ width: `${job.progress}%` }} />
-                  </div>
-                </div>
-              )}
-              <p className="text-gray-600 text-xs mb-4">Last updated: {new Date(job.updated_at).toLocaleString()}</p>
-              <div className="flex gap-2">
-                {job.status !== "failed" && (
-                  <Link
-                    href={`/upload?job=${job.id}`}
-                    className="flex-1 text-center border border-gray-400 text-gray-800 rounded-md py-2 text-sm hover:bg-gray-100"
-                  >
-                    {done ? "View" : "Continue"}
-                  </Link>
-                )}
-                {(done || job.status === "needs_review") && (
-                  <a
-                    href={`/api/backend/jobs/${job.id}/pdf?download=1`}
-                    className="flex-1 text-center bg-black text-white rounded-md py-2 text-sm hover:bg-gray-800"
-                  >
-                    Download
-                  </a>
-                )}
-                <button
-                  onClick={() => remove(job)}
-                  className="flex-1 border border-red-300 text-red-700 rounded-md py-2 text-sm hover:bg-red-50"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+      <ConfirmDialog open={Boolean(deleting)} title="Delete this form?" confirmLabel="Delete form" busy={busy} onConfirm={confirmDelete} onCancel={() => setDeleting(null)}>
+        {deleting?.form_name} and its uploaded files will be permanently deleted. This cannot be undone.
+      </ConfirmDialog>
+    </main>
   );
 }

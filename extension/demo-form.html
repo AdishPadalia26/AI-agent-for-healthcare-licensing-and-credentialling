@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Provider Enrollment (demo)</title>
+<style>
+  body { font: 15px system-ui, sans-serif; max-width: 640px; margin: 30px auto; padding: 0 16px; }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  input, select { width: 100%; padding: 8px; box-sizing: border-box; }
+  h2 { margin-top: 28px; border-bottom: 1px solid #ccc; }
+</style></head><body>
+<h1>Northwind Clinic Provider Enrollment</h1>
+<p>Sample form for rehearsing the FormAI extension. Fictional organisation.</p>
+<form onsubmit="return false">
+  <h2>Personal</h2>
+  <label for="n">Full Name</label><input id="n" name="applicant_name">
+  <label for="d">Date of Birth</label><input id="d" name="dob" placeholder="MM/DD/YYYY">
+  <label for="e">Email Address</label><input id="e" name="email" type="email">
+  <label for="p">Phone</label><input id="p" name="phone" type="tel">
+  <h2>Identifiers</h2>
+  <label for="npi">NPI Number</label><input id="npi" name="npi">
+  <label for="dea">DEA Number</label><input id="dea" name="dea">
+  <label for="ln">Medical License Number</label><input id="ln" name="license_no">
+  <label for="ls">License State</label>
+  <select id="ls" name="license_state"><option value="">Select</option><option>Texas</option><option>California</option><option>New York</option><option>Florida</option><option>Washington</option><option>Illinois</option></select>
+  <h2>Home Address</h2>
+  <label for="a1">Street Address</label><input id="a1" name="street">
+  <label for="c">City</label><input id="c" name="city">
+  <label for="s">State</label><input id="s" name="state">
+  <label for="z">ZIP Code</label><input id="z" name="zip">
+  <h2>Training</h2>
+  <label for="ms">Medical School</label><input id="ms" name="med_school">
+  <label for="rs">Residency Program</label><input id="rs" name="residency">
+  <h2>Billing (never filled)</h2>
+  <label for="cc">Card Number</label><input id="cc" name="cardnumber" autocomplete="cc-number">
+  <label for="pw">Portal Password</label><input id="pw" type="password">
+  <p><button>Submit (demo)</button></p>
+</form></body></html>

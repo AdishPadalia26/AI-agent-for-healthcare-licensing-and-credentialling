@@ -14,6 +14,15 @@ async function signUp(page: Page, email: string) {
   await page.waitForURL("**/home");
 }
 
+async function startJob(page: Page) {
+  await page.goto("/upload");
+  await page.getByLabel("Provider document").setInputFiles(path.join(samples, "cvs/generated_cv_1.pdf"));
+  await page.getByLabel("Fillable PDF form").setInputFiles(path.join(samples, "forms/weehope_tx_application.pdf"));
+  await page.getByRole("button", { name: "Start extraction" }).click();
+  await expect(page.getByRole("heading", { name: "Filled Form" })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/Page 1 of 17/)).toBeVisible({ timeout: 30_000 });
+}
+
 test("protected pages redirect to login", async ({ page }) => {
   await page.goto("/history");
   await expect(page).toHaveURL(/\/login/);
@@ -33,9 +42,18 @@ test("wrong password shows an error", async ({ page }) => {
   await expect(page).toHaveURL(/\/login/);
 });
 
+test("upload validates file types", async ({ page }) => {
+  await signUp(page, `validate-${Date.now()}@example.com`);
+  await page.goto("/upload");
+  await page.getByLabel("Fillable PDF form").setInputFiles({ name: "note.txt", mimeType: "text/plain", buffer: Buffer.from("x") });
+  await expect(page.getByText("The form must be a PDF file.")).toBeVisible();
+  await page.getByRole("button", { name: "Start extraction" }).click();
+  await expect(page.getByText("Choose both a provider document")).toBeVisible();
+});
+
 test("upload, review, download, admin approval", async ({ browser }) => {
   const stamp = Date.now();
-  const applicantContext = await browser.newContext();
+  const applicantContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await applicantContext.newPage();
   const consoleErrors: string[] = [];
   page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
@@ -43,16 +61,17 @@ test("upload, review, download, admin approval", async ({ browser }) => {
 
   await page.goto("/upload");
   await expect(page.getByRole("heading", { name: /E2E Tester/ })).toBeVisible();
-  await page.getByLabel("1. Provider Document").setInputFiles(path.join(samples, "cvs/generated_cv_1.pdf"));
-  await page.getByLabel("2. Fillable PDF Form").setInputFiles(path.join(samples, "forms/weehope_tx_application.pdf"));
-  await page.getByRole("button", { name: "Start AI Extraction" }).click();
-
-  await expect(page.getByRole("heading", { name: "Filled Form" })).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByText(/Page 1 of 17/)).toBeVisible({ timeout: 30_000 });
+  await startJob(page);
   await expect(page.locator(".react-pdf__Page canvas")).toBeVisible();
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(page.locator("button.field-box").first()).toBeVisible({ timeout: 30_000 });
 
-  await page.getByRole("button", { name: /Show \d+ blank fields/ }).click();
-  await page.getByLabel("Specialty", { exact: true }).fill("Neurology");
+  await page.getByRole("tab", { name: /^Blank/ }).click();
+  const specialty = page.getByLabel("Specialty", { exact: true });
+  await specialty.fill("Neurology");
+  await expect(page.locator('button.field-box[data-active="true"]')).toBeVisible();
+  // A confirmed value shows on the page straight away, before the PDF is regenerated.
+  await expect(page.locator('button.field-box[data-active="true"] .field-preview')).toHaveText("Neurology");
   await page.getByRole("button", { name: "Save & Submit" }).click();
   await expect(page.getByText("The PDF now includes your confirmed values")).toBeVisible({ timeout: 30_000 });
 
@@ -61,10 +80,10 @@ test("upload, review, download, admin approval", async ({ browser }) => {
   expect((await download).suggestedFilename()).toBe("filled_form.pdf");
 
   await page.goto("/history");
-  await expect(page.getByText("Awaiting admin")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Awaiting admin" })).toBeVisible();
   expect(consoleErrors.filter((e) => /hydrat|<html>/i.test(e))).toEqual([]);
 
-  const adminContext = await browser.newContext();
+  const adminContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const admin = await adminContext.newPage();
   await signUp(admin, "e2e-admin@example.com").catch(async () => {
     await admin.goto("/login");
@@ -75,14 +94,27 @@ test("upload, review, download, admin approval", async ({ browser }) => {
   });
   await admin.goto("/admin");
   const row = admin.getByRole("row", { name: new RegExp(`applicant-${stamp}`) });
-  await row.getByRole("button", { name: "Send Forward" }).click();
+  await row.getByRole("button", { name: "Review" }).click();
+
+  const drawer = admin.getByRole("dialog");
+  await drawer.getByLabel("Reject").check();
+  await drawer.getByRole("button", { name: "Submit decision" }).click();
+  await expect(drawer.getByText("A note is required when rejecting.")).toBeVisible();
+  await drawer.getByLabel("Approve").check();
+  await drawer.getByRole("button", { name: "Submit decision" }).click();
   await expect(row).toHaveCount(0);
 
   await page.reload();
-  await expect(page.getByText("Approved")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Approved" })).toBeVisible();
 
-  const logout = page.getByRole("button", { name: "Logout" });
-  await logout.click();
+  await page.getByRole("button", { name: "Delete" }).click();
+  const confirm = page.getByRole("dialog");
+  await expect(confirm.getByText("cannot be undone")).toBeVisible();
+  await confirm.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("cell", { name: "Approved" })).toBeVisible();
+
+  await page.getByRole("button", { name: "User menu" }).click();
+  await page.getByRole("button", { name: "Logout" }).click();
   await page.waitForURL("http://localhost:3000/");
   await page.goto("/upload");
   await expect(page).toHaveURL(/\/login/);

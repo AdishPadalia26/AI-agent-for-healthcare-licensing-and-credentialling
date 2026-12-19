@@ -32,6 +32,10 @@ class Field:
     label: str | None
     section: str | None = None
     context: str | None = None
+    below: str | None = None  # words printed directly under the box, where many forms put the label
+    block: str | None = None  # the numbered item the box belongs to, such as "23. Internship"
+    question: str | None = None  # checkboxes: the question text on the same row
+    option: str | None = None  # checkboxes: "yes" or "no" when the box sits under or beside that word
 
 
 def widget_type(widget: Any) -> str:
@@ -42,17 +46,18 @@ def clean_field_name(name: str | None) -> str | None:
     """Turn `4 NPI National Provider Identifier` style names into a usable descriptor."""
     if not name:
         return None
-    text = re.sub(r"_\d+$", "", name.strip())
+    text = re.sub(r"[_\s]*_\d*[a-z]?$", "", name.strip()).rstrip("_ ")
     if _GENERIC_NAME.match(text):
         return None
-    text = re.sub(r"^\d+[A-Z]?\s+", "", text)
+    text = re.sub(r"^pg\d+_", "", text, flags=re.I)  # page prefixes some form tools add
+    text = re.sub(r"^\d+[A-Z]?\s+(-\s+)?", "", text)
     text = re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ", text)
     return re.sub(r"\s+", " ", text).strip() or None
 
 
 def describe(field: dict[str, Any]) -> str:
-    """Best text for what a field asks. Authored names beat position-derived labels."""
-    return clean_field_name(field.get("field_name")) or field.get("label") or ""
+    """Best text for what a field asks: a form profile's correction, then the authored name, then the label."""
+    return field.get("descriptor") or clean_field_name(field.get("field_name")) or field.get("label") or ""
 
 
 def _is_blank_run(word: str) -> bool:
@@ -142,6 +147,53 @@ def _page_lines(words: list[tuple]) -> list[dict[str, Any]]:
     ]
 
 
+_BLOCK_START = re.compile(r"^\d{1,2}[A-Z]?\.(\s|$)")
+_MAX_BELOW_GAP = 16.0
+
+
+def _below_label(rect: pymupdf.Rect, words: list[tuple]) -> str | None:
+    """Words directly under the box and within its width."""
+    picked = [
+        w for w in words
+        if -3 <= w[1] - rect.y1 <= _MAX_BELOW_GAP and rect.x0 - 4 <= (w[0] + w[2]) / 2 <= rect.x1 + 4 and not _is_blank_run(w[4])
+    ]
+    text = " ".join(w[4] for w in sorted(picked, key=lambda w: w[0])).strip(" :")
+    return text or None
+
+
+def _block(rect: pymupdf.Rect, lines: list[dict[str, Any]]) -> str | None:
+    """The nearest numbered item at or above the box on this page, e.g. "35." or "23. Internship"."""
+    best = None
+    for line in lines:
+        if _BLOCK_START.match(line["text"].strip()) and line["y0"] <= rect.y1 + 4 and line["x0"] < 140:
+            if best is None or line["y0"] > best["y0"]:
+                best = line
+    return re.sub(r"_+", " ", best["text"]).strip()[:120] if best else None
+
+
+def _question(rect: pymupdf.Rect, lines: list[dict[str, Any]]) -> str | None:
+    """Question text left of a checkbox on its row band."""
+    row = [ln for ln in lines if ln["x1"] < rect.x0 - 6 and ln["y1"] >= rect.y0 - 45 and ln["y0"] <= rect.y1 + 30]
+    text = " ".join(ln["text"] for ln in sorted(row, key=lambda ln: (ln["y0"], ln["x0"])))
+    return re.sub(r"_+", " ", text).strip()[:400] or None
+
+
+def _option(rect: pymupdf.Rect, words: list[tuple]) -> str | None:
+    """"yes" or "no" printed just above the box or just left of it on the same line."""
+    best, best_distance = None, 60.0
+    for word in words:
+        token = word[4].strip(" _").lower()
+        if token not in ("yes", "no"):
+            continue
+        above = 0 <= rect.y0 - word[3] <= 40 and abs((word[0] + word[2]) / 2 - (rect.x0 + rect.x1) / 2) <= 25
+        left = abs((word[1] + word[3]) / 2 - (rect.y0 + rect.y1) / 2) <= 10 and 0 <= rect.x0 - word[2] <= 60
+        if above or left:
+            distance = (rect.y0 - word[3]) if above else (rect.x0 - word[2])
+            if distance < best_distance:
+                best, best_distance = token, distance
+    return best
+
+
 def stable_id(page: int, name: str | None, rect: pymupdf.Rect) -> str:
     raw = f"{page}|{name}|{rect.x0:.1f}|{rect.y0:.1f}"
     return hashlib.sha1(raw.encode()).hexdigest()[:16]
@@ -157,6 +209,8 @@ def extract_fields(pdf: str | bytes) -> list[dict[str, Any]]:
             lines = _page_lines(words)
             for widget in page.widgets() or []:
                 rect = widget.rect
+                kind = widget_type(widget)
+                below = _below_label(rect, words)
                 label = _left_label(rect, words) or _above_label(rect, lines)
                 fields.append(
                     asdict(
@@ -164,11 +218,15 @@ def extract_fields(pdf: str | bytes) -> list[dict[str, Any]]:
                             id=stable_id(page_number, widget.field_name, rect),
                             page=page_number,
                             field_name=widget.field_name or None,
-                            field_type=widget_type(widget),
+                            field_type=kind,
                             bbox=[float(rect.x0), float(rect.y0), float(rect.x1), float(rect.y1)],
                             label=label,
                             section=_section(rect, lines),
                             context=_context(rect, lines),
+                            below=below,
+                            block=_block(rect, lines),
+                            question=_question(rect, lines) if kind in ("checkbox", "radio") else None,
+                            option=_option(rect, words) if kind in ("checkbox", "radio") else None,
                         )
                     )
                 )

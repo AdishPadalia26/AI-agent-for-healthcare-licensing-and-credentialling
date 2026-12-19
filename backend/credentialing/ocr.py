@@ -11,6 +11,9 @@ import pymupdf
 from .config import Settings
 
 
+MIN_TEXT_LAYER_CHARS = 50
+
+
 class OcrError(RuntimeError):
     pass
 
@@ -21,6 +24,7 @@ class OcrResult:
     kv: dict[str, str] = field(default_factory=dict)
     tables: list[list[list[str]]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    from_image: bool = False  # read by a vision model from a scan or handwriting, so digits can be misread
 
     @property
     def text(self) -> str:
@@ -153,5 +157,63 @@ class LocalPdfOcr:
         return OcrResult(lines=lines)
 
 
-def build_ocr(settings: Settings) -> OcrProvider:
-    return LocalPdfOcr() if settings.ocr_provider == "local" else TextractOcr(settings)
+def _mime_type(data: bytes) -> str:
+    if data.startswith(b"%PDF"):
+        return "application/pdf"
+    if data.startswith(b"\xff\xd8"):
+        return "image/jpeg"
+    if data.startswith(b"\x89PNG"):
+        return "image/png"
+    raise OcrError("Unsupported document type. Use PDF, JPG, or PNG.")
+
+
+class GeminiVisionOcr:
+    """Transcribes scans and images with Gemini, so local use needs no AWS account."""
+
+    def __init__(self, llm: Any):
+        self._llm = llm
+
+    def analyze(self, document: DocumentRef) -> OcrResult:
+        if document.data is None:
+            raise OcrError("Gemini OCR needs document bytes")
+        text = self._llm.read_document(document.data, _mime_type(document.data))
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        if not lines:
+            raise OcrError("No text could be read from this document.")
+        return OcrResult(
+            lines=lines, from_image=True,
+            warnings=["This document was read from an image. Values with digits need your confirmation."],
+        )
+
+
+class AutoOcr:
+    """Free text layer first, then Gemini vision for scans and images when a key exists."""
+
+    def __init__(self, llm: Any):
+        self._local = LocalPdfOcr()
+        self._vision = GeminiVisionOcr(llm) if hasattr(llm, "read_document") else None
+
+    def analyze(self, document: DocumentRef) -> OcrResult:
+        try:
+            result = self._local.analyze(document)
+            if len(result.text) >= MIN_TEXT_LAYER_CHARS or self._vision is None:
+                return result
+        except OcrError:
+            if self._vision is None:
+                raise OcrError("Scanned PDFs and images need a vision model: set LLM_PROVIDER=gemini with a GEMINI_API_KEY, or use Textract.") from None
+        try:
+            return self._vision.analyze(document)
+        except OcrError:
+            raise
+        except Exception as exc:  # a vision outage must read as "could not read", not a crash
+            raise OcrError(f"This document has no text layer and could not be read as an image: {exc}") from exc
+
+
+def build_ocr(settings: Settings, llm: Any = None) -> OcrProvider:
+    if settings.ocr_provider == "local":
+        return LocalPdfOcr()
+    if settings.ocr_provider == "auto":
+        return AutoOcr(llm)
+    if settings.ocr_provider == "gemini":
+        return GeminiVisionOcr(llm)
+    return TextractOcr(settings)

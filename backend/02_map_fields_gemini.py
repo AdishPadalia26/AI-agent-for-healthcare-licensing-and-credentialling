@@ -7,7 +7,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from credentialing.config import get_settings
-from credentialing.llm import build_llm
+from credentialing.llm import build_embedder, build_llm
 from credentialing.mapping import Mapper
 from credentialing.retrieval import build_store
 
@@ -31,7 +31,7 @@ def main() -> None:
     record = json.loads(Path(args.resume).read_text(encoding="utf-8"))
 
     llm = build_llm(settings)
-    mapper = Mapper(llm, settings, build_store(settings, llm.embed))
+    mapper = Mapper(llm, settings, build_store(settings, build_embedder(settings, llm)))
     mapped = mapper.map(fields, record)
     Path(args.out).write_text(json.dumps(mapped, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {len(mapped)} mapped fields to {args.out}: {dict(collections.Counter(m['band'] for m in mapped))}")

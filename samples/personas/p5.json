@@ -1,0 +1,244 @@
+{
+  "full_name": "Thomas Edward Galloway, MD, FACS",
+  "date_of_birth": "02/17/1966",
+  "place_of_birth": "Akron, OH",
+  "citizenship": "United States",
+  "gender": "Male",
+  "race": "White",
+  "ethnicity": "Not Hispanic or Latino",
+  "ssn": "900-88-3042",
+  "marital_status": "Married",
+  "npi": "5229186478",
+  "ecfmg_certification_number": null,
+  "ecfmg_issue_date": null,
+  "contact_information": {
+    "address": "5520 Harbor Point Road, Mobile, AL 36608",
+    "phone": "(251) 555-0192",
+    "email": "tgalloway@example.org"
+  },
+  "other_names": [],
+  "address_history": [
+    {
+      "address": "5520 Harbor Point Road, Mobile, AL 36608",
+      "start_date": "01/2008",
+      "end_date": "Present"
+    },
+    {
+      "address": "903 Brookhaven Court, Pittsburgh, PA 15213",
+      "start_date": "07/2004",
+      "end_date": "12/2007"
+    },
+    {
+      "address": "2215 Elm Hollow Way, Akron, OH 44313",
+      "start_date": "08/1995",
+      "end_date": "06/2004"
+    }
+  ],
+  "education": [
+    {
+      "degree": "BS Biology",
+      "institution": "Ridgefield University",
+      "location": "Akron, OH",
+      "start_date": "08/1984",
+      "end_date": "05/1988",
+      "graduation_year": "1988"
+    },
+    {
+      "degree": "MD",
+      "institution": "Northern Ohio School of Medicine",
+      "location": "Cleveland, OH",
+      "start_date": "08/1988",
+      "end_date": "05/1992",
+      "graduation_year": "1992"
+    }
+  ],
+  "postgraduate_training": [
+    {
+      "type": "Internship",
+      "specialty": "General Surgery",
+      "institution": "Summit General Hospital",
+      "start_date": "07/1992",
+      "end_date": "06/1993"
+    },
+    {
+      "type": "Residency",
+      "specialty": "General Surgery",
+      "institution": "Cleveland Metropolitan Medical Center",
+      "start_date": "07/1993",
+      "end_date": "06/1998"
+    },
+    {
+      "type": "Fellowship",
+      "specialty": "Vascular Surgery",
+      "institution": "Allegheny Riverside Hospital",
+      "start_date": "07/1998",
+      "end_date": "06/2000"
+    }
+  ],
+  "licensure": [
+    {
+      "type": "State License",
+      "state": "Alabama",
+      "license_number": "AL-MD-04821",
+      "status": "Active",
+      "expiration_date": "12/31/2027"
+    },
+    {
+      "type": "State License",
+      "state": "Pennsylvania",
+      "license_number": "PA-MD-072195",
+      "status": "Inactive",
+      "expiration_date": "09/30/2018"
+    },
+    {
+      "type": "DEA",
+      "state": "Alabama",
+      "license_number": "BG4402917",
+      "status": "Active",
+      "expiration_date": "11/30/2027"
+    }
+  ],
+  "board_certifications": [
+    {
+      "board": "American Board of Surgery",
+      "specialty": "General Surgery",
+      "status": "Certified",
+      "start_date": "10/1998",
+      "end_date": "12/2028"
+    },
+    {
+      "board": "American Board of Surgery",
+      "specialty": "Vascular Surgery",
+      "status": "Certified",
+      "start_date": "06/2001",
+      "end_date": "12/2031"
+    }
+  ],
+  "employment_history": [
+    {
+      "position": "Captain, Medical Corps",
+      "employer": "U.S. Army Reserve",
+      "location": "Pittsburgh, PA",
+      "start_date": "07/2000",
+      "end_date": "06/2004"
+    },
+    {
+      "position": "Attending Vascular Surgeon",
+      "employer": "Allegheny Riverside Hospital",
+      "location": "Pittsburgh, PA",
+      "start_date": "07/2000",
+      "end_date": "12/2007"
+    },
+    {
+      "position": "Attending Vascular Surgeon",
+      "employer": "Eastbay Surgical Associates",
+      "location": "Mobile, AL",
+      "start_date": "01/2008",
+      "end_date": "Present"
+    }
+  ],
+  "hospital_privileges": [
+    {
+      "hospital": "Gulf Coast Regional Medical Center",
+      "status": "Active",
+      "start_date": "01/2008",
+      "end_date": null
+    },
+    {
+      "hospital": "Eastbay Surgical Hospital",
+      "status": "Active",
+      "start_date": "01/2008",
+      "end_date": null
+    },
+    {
+      "hospital": "Summit Trauma Hospital",
+      "status": "Active",
+      "start_date": "03/2012",
+      "end_date": null
+    },
+    {
+      "hospital": "Mobile Bay Ambulatory Surgery Center",
+      "status": "Active",
+      "start_date": "05/2013",
+      "end_date": null
+    },
+    {
+      "hospital": "Allegheny Riverside Hospital",
+      "status": "Expired",
+      "start_date": "07/2000",
+      "end_date": "12/2007"
+    },
+    {
+      "hospital": "Summit General Hospital",
+      "status": "Expired",
+      "start_date": "07/1992",
+      "end_date": "06/1993"
+    }
+  ],
+  "languages_spoken": [
+    "English",
+    "Spanish"
+  ],
+  "clinical_interests": [
+    "Endovascular aortic repair",
+    "Carotid disease",
+    "Peripheral arterial disease",
+    "Trauma and emergency surgery"
+  ],
+  "peer_review_notes": [
+    "Excellent operative judgment and outcomes in complex vascular cases",
+    "Calm leadership in the operating room and mentorship of residents"
+  ],
+  "peer_references": [
+    {
+      "name": "Dr. Lydia Armstead",
+      "position": "Chief of Surgery",
+      "institution": "Gulf Coast Regional Medical Center",
+      "phone": "(251) 555-0135",
+      "email": "larmstead@example.org"
+    },
+    {
+      "name": "Dr. Oscar Feng",
+      "position": "Chief of Vascular Surgery",
+      "institution": "Allegheny Riverside Hospital",
+      "phone": "(412) 555-0148",
+      "email": "ofeng@example.org"
+    }
+  ],
+  "publications": [],
+  "professional_liability_insurance": {
+    "carrier": "Gulf Shore Physicians Mutual Insurance Company",
+    "policy_number": "GS-PL-550218",
+    "coverage_amount": "$3M/$5M",
+    "effective_start_date": "01/01/2026",
+    "effective_end_date": "12/31/2026"
+  },
+  "previous_insurance": [
+    {
+      "carrier": "Keystone Medical Protective Company",
+      "policy_number": "KMP-100274",
+      "coverage_amount": "$1M/$3M",
+      "effective_start_date": "07/2000",
+      "effective_end_date": "12/2007"
+    },
+    {
+      "carrier": "Atlantic Surgical Underwriters",
+      "policy_number": "ASU-220815",
+      "coverage_amount": "$2M/$4M",
+      "effective_start_date": "01/2008",
+      "effective_end_date": "12/2014"
+    },
+    {
+      "carrier": "Mid-South Physicians Indemnity",
+      "policy_number": "MSP-338641",
+      "coverage_amount": "$2M/$4M",
+      "effective_start_date": "01/2015",
+      "effective_end_date": "12/2025"
+    }
+  ],
+  "professional_concerns": "Two malpractice claims (2009 and 2016) closed without payment.",
+  "has_malpractice_history": true,
+  "has_license_disciplinary_action": false,
+  "has_criminal_history": false,
+  "has_military_service": true
+}

@@ -5,6 +5,7 @@ export interface MappedField {
   page: number;
   field_name: string | null;
   field_type: string;
+  bbox: [number, number, number, number];
   label: string | null;
   section: string | null;
   chosen_key: string | null;
@@ -37,6 +38,10 @@ export interface JobDetail extends JobSummary {
 export interface AdminJob extends JobSummary {
   applicant: string;
   email: string;
+}
+
+export interface AdminJobDetail extends AdminJob {
+  low_confidence_fields: MappedField[];
 }
 
 export interface Me {
@@ -78,6 +83,29 @@ export function fieldTitle(field: MappedField): string {
   return (generic ? field.label : name.replace(/_\d+$/, "").replace(/^\d+[A-Z]?\s+/, "")) || field.label || name;
 }
 
+const SENSITIVE_KEY = /(^|\.)(ssn|date_of_birth|race|ethnicity)$/;
+const SENSITIVE_TITLE = /social\s*security|\bssn\b|date\s*of\s*birth|\bdob\b|\brace\b|ethnicity/i;
+
+export function isSensitive(field: MappedField): boolean {
+  return SENSITIVE_KEY.test(field.chosen_key ?? "") || SENSITIVE_TITLE.test(fieldTitle(field));
+}
+
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+const RELATIVE = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+
+export function relativeTime(iso: string): string {
+  const stamp = /z|[+-]\d\d:?\d\d$/i.test(iso) ? iso : `${iso}Z`;
+  const minutes = Math.round((new Date(stamp).getTime() - Date.now()) / 60000);
+  if (Math.abs(minutes) < 60) return RELATIVE.format(minutes, "minute");
+  const hours = Math.round(minutes / 60);
+  if (Math.abs(hours) < 24) return RELATIVE.format(hours, "hour");
+  return RELATIVE.format(Math.round(hours / 24), "day");
+}
+
 export const STATUS_LABELS: Record<JobSummary["status"], string> = {
   queued: "Queued",
   extracting: "Reading the provider document",
@@ -86,4 +114,11 @@ export const STATUS_LABELS: Record<JobSummary["status"], string> = {
   needs_review: "Needs review",
   completed: "Completed",
   failed: "Failed",
+};
+
+export const BAND_LABELS: Record<Band, string> = {
+  auto_fill: "Auto-filled",
+  needs_review: "Needs review",
+  reviewed: "Confirmed",
+  blank: "Blank",
 };

@@ -1,0 +1,155 @@
+{
+  "mode": "live openai/gpt-oss-120b",
+  "p1": {
+    "found": 84,
+    "misplaced": 0,
+    "missed": 1,
+    "facts": 85,
+    "found_pct": 98.8,
+    "read_pct": 98.8,
+    "invented": 0,
+    "missed_keys": [
+      "licensure[1].type"
+    ],
+    "misplaced_keys": [],
+    "invented_keys": [],
+    "read_seconds": 0.0,
+    "extract_seconds": 3.0,
+    "text_chars": 2482,
+    "warnings": []
+  },
+  "p2": {
+    "found": 134,
+    "misplaced": 0,
+    "missed": 1,
+    "facts": 135,
+    "found_pct": 99.3,
+    "read_pct": 99.3,
+    "invented": 0,
+    "missed_keys": [
+      "licensure[3].type"
+    ],
+    "misplaced_keys": [],
+    "invented_keys": [],
+    "read_seconds": 0.0,
+    "extract_seconds": 7.2,
+    "text_chars": 9496,
+    "warnings": []
+  },
+  "p3": {
+    "found": 51,
+    "misplaced": 0,
+    "missed": 0,
+    "facts": 51,
+    "found_pct": 100.0,
+    "read_pct": 100.0,
+    "invented": 0,
+    "missed_keys": [],
+    "misplaced_keys": [],
+    "invented_keys": [],
+    "read_seconds": 0.0,
+    "extract_seconds": 43.7,
+    "text_chars": 1492,
+    "warnings": []
+  },
+  "p4": {
+    "found": 87,
+    "misplaced": 3,
+    "missed": 12,
+    "facts": 102,
+    "found_pct": 85.3,
+    "read_pct": 88.2,
+    "invented": 8,
+    "missed_keys": [
+      "address_history[0].end_date",
+      "address_history[1].start_date",
+      "address_history[1].end_date",
+      "education[0].start_date",
+      "education[1].start_date",
+      "education[2].start_date",
+      "licensure[3].type",
+      "board_certifications[0].end_date",
+      "employment_history[1].end_date",
+      "employment_history[2].end_date",
+      "hospital_privileges[0].start_date",
+      "hospital_privileges[1].end_date"
+    ],
+    "misplaced_keys": [
+      "board_certifications[0].start_date",
+      "employment_history[0].start_date",
+      "employment_history[0].end_date"
+    ],
+    "invented_keys": [
+      "address_history[1].start_date",
+      "address_history[1].end_date",
+      "education[0].start_date",
+      "education[1].start_date",
+      "education[2].start_date",
+      "board_certifications[0].end_date",
+      "employment_history[1].end_date",
+      "hospital_privileges[1].end_date"
+    ],
+    "read_seconds": 54.8,
+    "extract_seconds": 3.4,
+    "text_chars": 2810,
+    "warnings": [
+      "This document was read from an image. Values with digits need your confirmation."
+    ]
+  },
+  "p5": {
+    "found": 140,
+    "misplaced": 0,
+    "missed": 1,
+    "facts": 141,
+    "found_pct": 99.3,
+    "read_pct": 99.3,
+    "invented": 0,
+    "missed_keys": [
+      "licensure[2].type"
+    ],
+    "misplaced_keys": [],
+    "invented_keys": [],
+    "read_seconds": 103.6,
+    "extract_seconds": 4.6,
+    "text_chars": 3631,
+    "warnings": [
+      "This document was read from an image. Values with digits need your confirmation."
+    ]
+  },
+  "d1": {
+    "found": 93,
+    "misplaced": 0,
+    "missed": 0,
+    "facts": 93,
+    "found_pct": 100.0,
+    "read_pct": 100.0,
+    "invented": 0,
+    "missed_keys": [],
+    "misplaced_keys": [],
+    "invented_keys": [],
+    "read_seconds": 0.0,
+    "extract_seconds": 38.8,
+    "text_chars": 2386,
+    "warnings": []
+  },
+  "d2": {
+    "found": 112,
+    "misplaced": 0,
+    "missed": 1,
+    "facts": 113,
+    "found_pct": 99.1,
+    "read_pct": 99.1,
+    "invented": 0,
+    "missed_keys": [
+      "licensure[2].type"
+    ],
+    "misplaced_keys": [],
+    "invented_keys": [],
+    "read_seconds": 161.9,
+    "extract_seconds": 4.2,
+    "text_chars": 2974,
+    "warnings": [
+      "This document was read from an image. Values with digits need your confirmation."
+    ]
+  }
+}

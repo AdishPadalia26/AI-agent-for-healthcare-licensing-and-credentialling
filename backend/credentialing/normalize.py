@@ -23,9 +23,9 @@ _LEAF_KINDS = (
 )
 _TEXT_KINDS = (
     (re.compile(r"\b(ssn|social\s*security)\b"), "ssn"),
-    (re.compile(r"\b(first\s*name|given\s*name)\b"), "first_name"),
-    (re.compile(r"\b(last\s*name|surname|family\s*name)\b"), "last_name"),
-    (re.compile(r"\bmiddle\s*(name|initial)\b"), "middle_name"),
+    (re.compile(r"\b(first\s*name|given\s*name)\b|^first$"), "first_name"),
+    (re.compile(r"\b(last\s*name|surname|family\s*name)\b|^last$"), "last_name"),
+    (re.compile(r"\bmiddle\s*(name|initial)\b|^middle$"), "middle_name"),
     (re.compile(r"\bplace\s*of\s*birth\b"), "plain"),
     (re.compile(r"\b(phone|telephone|tel|mobile|cell|fax|beeper)\b"), "phone"),
     (re.compile(r"\b(date|dob|birth\s*date|expires?|expiration|issued)\b"), "date"),

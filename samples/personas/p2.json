@@ -1,0 +1,240 @@
+{
+  "full_name": "Vikram Anand Deshpande, MD",
+  "date_of_birth": "03/22/1976",
+  "place_of_birth": "Pune, India",
+  "citizenship": "United States",
+  "gender": "Male",
+  "race": "Asian",
+  "ethnicity": "Asian Indian",
+  "ssn": null,
+  "marital_status": "Married",
+  "npi": "2088719341",
+  "ecfmg_certification_number": "4120387",
+  "ecfmg_issue_date": "07/14/2002",
+  "contact_information": {
+    "address": "62 Willow Creek Drive, Columbus, OH 43215",
+    "phone": "(614) 555-0173",
+    "email": "vikram.deshpande@example.org"
+  },
+  "other_names": [],
+  "address_history": [
+    {
+      "address": "62 Willow Creek Drive, Columbus, OH 43215",
+      "start_date": "09/2012",
+      "end_date": "Present"
+    },
+    {
+      "address": "1408 Hilltop Court, Chicago, IL 60614",
+      "start_date": "07/2003",
+      "end_date": "08/2012"
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc Zoology",
+      "institution": "St. Aloysius Hill College",
+      "location": "Pune, India",
+      "start_date": "06/1990",
+      "end_date": "05/1993",
+      "graduation_year": "1993"
+    },
+    {
+      "degree": "MBBS",
+      "institution": "Coastal Institute of Medical Sciences",
+      "location": "Mangaluru, India",
+      "start_date": "06/1993",
+      "end_date": "05/1999",
+      "graduation_year": "1999"
+    }
+  ],
+  "postgraduate_training": [
+    {
+      "type": "Internship",
+      "specialty": "Rotating Internship",
+      "institution": "Coastal Institute Teaching Hospital",
+      "start_date": "06/1999",
+      "end_date": "05/2000"
+    },
+    {
+      "type": "Residency",
+      "specialty": "Neurology",
+      "institution": "Lakeshore Medical Center",
+      "start_date": "07/2003",
+      "end_date": "06/2007"
+    },
+    {
+      "type": "Fellowship",
+      "specialty": "Epilepsy and Clinical Neurophysiology",
+      "institution": "Northern Plains Epilepsy Center",
+      "start_date": "07/2007",
+      "end_date": "06/2008"
+    }
+  ],
+  "licensure": [
+    {
+      "type": "State License",
+      "state": "Ohio",
+      "license_number": "3701288",
+      "status": "Active",
+      "expiration_date": "10/31/2027"
+    },
+    {
+      "type": "State License",
+      "state": "Illinois",
+      "license_number": "036118432",
+      "status": "Inactive",
+      "expiration_date": "06/30/2025"
+    },
+    {
+      "type": "State License",
+      "state": "Minnesota",
+      "license_number": "MD-45671",
+      "status": "Active",
+      "expiration_date": "12/31/2027"
+    },
+    {
+      "type": "DEA",
+      "state": "Ohio",
+      "license_number": "BD2748193",
+      "status": "Active",
+      "expiration_date": "09/30/2027"
+    }
+  ],
+  "board_certifications": [
+    {
+      "board": "American Board of Psychiatry and Neurology",
+      "specialty": "Neurology",
+      "status": "Certified",
+      "start_date": "10/2009",
+      "end_date": "12/2029"
+    },
+    {
+      "board": "American Board of Psychiatry and Neurology",
+      "specialty": "Clinical Neurophysiology",
+      "status": "Certified",
+      "start_date": "10/2010",
+      "end_date": "12/2030"
+    }
+  ],
+  "employment_history": [
+    {
+      "position": "Medical Officer, Neurology Unit",
+      "employer": "Coastal Institute Teaching Hospital",
+      "location": "Mangaluru, India",
+      "start_date": "06/2000",
+      "end_date": "06/2002"
+    },
+    {
+      "position": "Research Associate, Neuroscience Research Laboratory",
+      "employer": "Lakeshore Medical Center",
+      "location": "Chicago, IL",
+      "start_date": "07/2002",
+      "end_date": "06/2003"
+    },
+    {
+      "position": "Assistant Professor of Neurology",
+      "employer": "Great Lakes Health Sciences University",
+      "location": "Chicago, IL",
+      "start_date": "07/2008",
+      "end_date": "06/2012"
+    },
+    {
+      "position": "Associate Neurologist",
+      "employer": "Riverbend Neurology Associates",
+      "location": "Columbus, OH",
+      "start_date": "07/2012",
+      "end_date": "06/2019"
+    },
+    {
+      "position": "Attending Neurologist and Epilepsy Program Director",
+      "employer": "Summit Neurosciences Institute",
+      "location": "Columbus, OH",
+      "start_date": "07/2019",
+      "end_date": "Present"
+    }
+  ],
+  "hospital_privileges": [
+    {
+      "hospital": "Summit Neurosciences Hospital",
+      "status": "Active",
+      "start_date": "07/2019",
+      "end_date": null
+    },
+    {
+      "hospital": "Riverbend Community Hospital",
+      "status": "Active",
+      "start_date": "07/2012",
+      "end_date": null
+    },
+    {
+      "hospital": "Great Lakes Health Sciences Hospital",
+      "status": "Expired",
+      "start_date": "07/2008",
+      "end_date": "06/2012"
+    },
+    {
+      "hospital": "Lakeshore Medical Center",
+      "status": "Expired",
+      "start_date": "07/2003",
+      "end_date": "06/2008"
+    }
+  ],
+  "languages_spoken": [
+    "English",
+    "Hindi",
+    "Marathi",
+    "Kannada"
+  ],
+  "clinical_interests": [
+    "Epilepsy and seizure disorders",
+    "EEG interpretation",
+    "Migraine and headache",
+    "Neuropathy",
+    "Stroke prevention"
+  ],
+  "peer_review_notes": [
+    "Exceptional EEG interpretation and clear teaching at the bedside",
+    "Reliable on-call coverage and careful inpatient consultations"
+  ],
+  "peer_references": [
+    {
+      "name": "Dr. Ruth Feldman",
+      "position": "Chief of Neurology",
+      "institution": "Summit Neurosciences Institute",
+      "phone": "(614) 555-0199",
+      "email": "rfeldman@example.org"
+    },
+    {
+      "name": "Dr. Samuel Achebe",
+      "position": "Program Director, Neurology Residency",
+      "institution": "Lakeshore Medical Center",
+      "phone": "(312) 555-0144",
+      "email": "sachebe@example.org"
+    }
+  ],
+  "publications": [
+    "Deshpande VA, Whitaker JL, Ng KM. Predictors of seizure freedom after temporal lobectomy in a community cohort. Midwest Journal of Clinical Neurology. 2012;19(4):311-318.",
+    "Deshpande VA, Feld RT. Interictal EEG reactivity as a marker of treatment response in focal epilepsy. Midwest Journal of Clinical Neurology. 2014;21(2):97-105.",
+    "Deshpande VA, Okafor P, Lindqvist M. Status epilepticus outcomes in a regional referral hospital: a retrospective review. Neurocritical Care Letters. 2016;8(1):22-30.",
+    "Deshpande VA. Recognition of nonconvulsive seizures in the acute stroke population. Journal of Example Neurology. 2018;12(3):145-151.",
+    "Deshpande VA, Brandt CE, Ruiz-Alvarez S. Cognitive outcomes in relapsing multiple sclerosis: a clinic-based cohort. Midwest Journal of Clinical Neurology. 2019;26(4):401-409.",
+    "Whitaker JL, Deshpande VA. Gabapentinoid prescribing patterns for painful peripheral neuropathy. Neurology Practice Review. 2020;5(2):88-94.",
+    "Deshpande VA, Ng KM. Telehealth epilepsy follow-up during a regional outage: feasibility and patient satisfaction. Telemedicine Quarterly. 2021;9(1):14-20.",
+    "Lindqvist M, Deshpande VA. Migraine preventive therapy adherence in a community neurology clinic. Journal of Example Neurology. 2022;16(3):210-217.",
+    "Deshpande VA, Feld RT, Brandt CE. Ambulatory EEG yield in first-time seizure evaluations. Midwest Journal of Clinical Neurology. 2023;30(2):133-140.",
+    "Deshpande VA. Editorial: Teaching EEG interpretation to neurology residents. Neurology Education Forum. 2024;3(1):5-7."
+  ],
+  "professional_liability_insurance": {
+    "carrier": "Midwest Physicians Reciprocal Exchange",
+    "policy_number": "MPRE-662184",
+    "coverage_amount": "$1M/$3M",
+    "effective_start_date": "01/01/2026",
+    "effective_end_date": "12/31/2026"
+  },
+  "previous_insurance": [],
+  "professional_concerns": "One malpractice claim (2019) closed in favor of the physician with no payment made.",
+  "has_malpractice_history": true,
+  "has_license_disciplinary_action": false,
+  "has_criminal_history": false,
+  "has_military_service": false
+}
